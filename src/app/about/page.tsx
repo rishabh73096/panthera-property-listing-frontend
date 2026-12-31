@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'About Panthera Properties',
     description:
-      'Architectural curation, title transparency, and private residential advisory across Noida, Gurugram, Delhi, Ghaziabad, and Bengaluru.',
+      'Architectural curation, title transparency, and private residential advisory in Nagpur, Maharashtra and across India.',
     url: '/about',
   },
 };
@@ -141,7 +141,7 @@ export default function AboutPage() {
                 6+ Cities
               </p>
               <p className="mt-1 text-xs tracking-wider text-[#6e6d68] uppercase">
-                NCR &amp; Bengaluru Focus
+                Nagpur &amp; Pan-India Focus
               </p>
             </div>
             <div>

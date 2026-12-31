@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    'Discover verified residential apartments, villas, independent houses, and plots across Noida, Gurugram, Delhi, Greater Noida, Ghaziabad, and Bengaluru.',
+    'Discover verified residential apartments, villas, independent houses, and plots across Nagpur, Maharashtra, Noida, Gurugram, Delhi, and Bengaluru.',
   keywords: [
     'Panthera Properties',
-    'Indian real estate',
-    'apartments in Noida',
-    'villas in Gurugram',
-    'property listing India',
+    'Nagpur real estate',
+    'apartments in Nagpur',
+    'villas in Civil Lines Nagpur',
+    'Maharashtra property listing',
     'residential plots',
   ],
   applicationName: SITE_NAME,

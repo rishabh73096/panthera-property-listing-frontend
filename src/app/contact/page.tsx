@@ -6,7 +6,7 @@ import ContactAdvisorySection from '@/components/properties/ContactAdvisorySecti
 export const metadata: Metadata = {
   title: 'Contact Advisory',
   description:
-    'Schedule a private property viewing or send an enquiry to the Panthera Properties advisory team across Noida, Gurugram, Delhi, Ghaziabad, and Bengaluru.',
+    'Schedule a private property viewing or send an enquiry to the Panthera Properties advisory team in Nagpur, Maharashtra and across India.',
   alternates: {
     canonical: '/contact',
   },

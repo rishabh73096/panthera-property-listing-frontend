@@ -53,8 +53,8 @@ export default function PropertiesListingPage({
             Browse Verified Properties
           </h1>
           <p className="mt-2.5 text-sm leading-relaxed text-[#5a5954] sm:text-base">
-            Filter active residential listings across Noida, Gurugram, Delhi,
-            Greater Noida, Ghaziabad, and Bengaluru.
+            Filter active residential listings across Nagpur, Maharashtra, and
+            India&apos;s prime growth corridors.
           </p>
         </div>
 

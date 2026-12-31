@@ -20,6 +20,7 @@ interface PropertyFiltersProps {
 
 const CITY_OPTIONS = [
   { value: '', label: 'All Cities' },
+  { value: 'Nagpur', label: 'Nagpur' },
   { value: 'Noida', label: 'Noida' },
   { value: 'Greater Noida', label: 'Greater Noida' },
   { value: 'Delhi', label: 'Delhi' },
@@ -124,7 +125,7 @@ export default function PropertyFilters({
         type="text"
         value={localityInput}
         onChange={(e) => handleLocalityChange(e.target.value)}
-        placeholder="e.g. Civil Lines, Sector 150"
+        placeholder="e.g. Civil Lines, Dharampeth"
       />
 
       <div>

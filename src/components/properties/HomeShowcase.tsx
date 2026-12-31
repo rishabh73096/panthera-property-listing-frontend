@@ -14,7 +14,7 @@ import TestimonialCard from './TestimonialCard';
 const TESTIMONIALS = [
   {
     name: 'Aarav M.',
-    role: 'Homeowner · Noida Sector 150',
+    role: 'Homeowner · Civil Lines, Nagpur',
     quote:
       'Exploring residences through Panthera felt effortless from day one. Every listing detail was transparent, verified, and thoughtfully curated—making our family move smooth and confident.',
     initials: 'AM',
@@ -22,19 +22,19 @@ const TESTIMONIALS = [
   },
   {
     name: 'Meera S.',
-    role: 'Villa Buyer · Gurugram',
+    role: 'Villa Buyer · Dharampeth, Nagpur',
     quote:
       'The attention to architectural detail and clear pricing made our decision simple. Quiet, refined, and genuinely helpful.',
   },
   {
     name: 'Rohan K.',
-    role: 'Investor · Bengaluru',
+    role: 'Investor · Wardha Road, Nagpur',
     quote:
       'We shortlisted three properties in a single weekend and scheduled our site visit immediately.',
   },
   {
     name: 'Ananya & Vikram',
-    role: 'Residence Owners · Delhi NCR',
+    role: 'Residence Owners · Ramdaspeth, Nagpur',
     quote:
       'There is a clarity here you rarely find in real estate portals. From verified configurations to neighborhood insights, everything helps you focus on finding the right home.',
     initials: 'AV',

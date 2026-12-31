@@ -256,7 +256,7 @@ export default function PropertyForm({
           required
           value={values.city}
           onChange={(e) => updateField('city', e.target.value)}
-          placeholder="e.g. Noida"
+          placeholder="e.g. Nagpur"
           error={fieldErrors.city}
         />
 

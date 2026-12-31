@@ -8,7 +8,7 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   title: `${SITE_NAME} | Luxury & Verified Homes Across India`,
   description:
-    'Browse featured residences, villas, apartments, and residential plots across Noida, Gurugram, Delhi, Greater Noida, Ghaziabad, and Bengaluru.',
+    'Browse featured residences, villas, apartments, and residential plots across Nagpur, Maharashtra and India’s prime growth corridors.',
   alternates: {
     canonical: '/',
   },

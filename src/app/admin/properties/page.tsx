@@ -25,6 +25,7 @@ import { formatINR } from '@/utils/formatters';
 
 const CITY_OPTIONS = [
   { value: '', label: 'All Cities' },
+  { value: 'Nagpur', label: 'Nagpur' },
   { value: 'Noida', label: 'Noida' },
   { value: 'Greater Noida', label: 'Greater Noida' },
   { value: 'Delhi', label: 'Delhi' },
