@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { LogoMark } from '@/components/common/BrandLogo';
 import AdminLoginForm from './AdminLoginForm';
 
 interface AdminLoginModalProps {
@@ -54,9 +55,7 @@ export default function AdminLoginModal({
         </button>
 
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[#b56b45] text-xs font-bold text-white">
-            PP
-          </span>
+          <LogoMark />
           <div>
             <p className="text-xs font-semibold tracking-[0.16em] text-[#1a1a18] uppercase">
               PANTHERA

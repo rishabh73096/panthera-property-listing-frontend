@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { LogoMark } from '@/components/common/BrandLogo';
 
 interface AdminSidebarProps {
   onLogout: () => void;
@@ -41,9 +42,7 @@ export default function AdminSidebar({
           onClick={onCloseMobile}
           className="flex items-center gap-2.5 px-2 pb-5"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[#b56b45] text-xs font-bold tracking-wider text-white">
-            PP
-          </span>
+          <LogoMark />
           <div className="leading-tight">
             <span className="block text-xs font-semibold tracking-[0.16em] text-[#1a1a18] uppercase">
               PANTHERA

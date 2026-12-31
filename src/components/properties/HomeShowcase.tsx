@@ -2,13 +2,12 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import BrandLogo from '@/components/common/BrandLogo';
 import FaqSection from '@/components/common/FaqSection';
 import SectionHeading from '@/components/common/SectionHeading';
 import SplitActionLink from '@/components/common/SplitActionLink';
-import EnquiryForm from './EnquiryForm';
+import Header from '@/components/layout/Header';
+import ContactAdvisorySection from './ContactAdvisorySection';
 import FeaturedProperties from './FeaturedProperties';
 import TestimonialCard from './TestimonialCard';
 
@@ -46,7 +45,6 @@ const TESTIMONIALS = [
 export default function HomeShowcase() {
   const router = useRouter();
   const [heroInput, setHeroInput] = useState('');
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const handleHeroSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -72,99 +70,7 @@ export default function HomeShowcase() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/75" />
 
-        {/* Editorial Top Navbar inside Hero */}
-        <header className="relative z-20 border-b border-white/20">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-            <nav
-              aria-label="Primary navigation"
-              className="hidden items-center gap-6 text-xs font-medium tracking-wide text-white/90 md:flex"
-            >
-              <Link href="/" className="transition hover:text-white">
-                Home
-              </Link>
-              <Link href="#featured" className="transition hover:text-white">
-                Featured
-              </Link>
-              <Link href="/properties" className="transition hover:text-white">
-                Properties
-              </Link>
-              <Link href="#about" className="transition hover:text-white">
-                About
-              </Link>
-              <Link href="#faq" className="transition hover:text-white">
-                FAQ
-              </Link>
-              <Link
-                href="#contact-form"
-                className="transition hover:text-white"
-              >
-                Contact
-              </Link>
-            </nav>
-
-            <BrandLogo variant="light" compact />
-
-            <div className="flex items-center gap-2.5">
-              <Link
-                href="/properties"
-                className="hidden items-center gap-2 rounded-md border border-white/30 bg-white/10 px-3 py-1.5 text-xs text-white/90 backdrop-blur-xs transition hover:bg-white/20 sm:inline-flex"
-              >
-                <span>Browse All</span>
-              </Link>
-              <button
-                type="button"
-                aria-label="Toggle menu"
-                onClick={() => setMobileNavOpen((prev) => !prev)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/30 bg-white/10 text-white md:hidden"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  className="h-4 w-4"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          {mobileNavOpen && (
-            <div className="border-t border-white/15 bg-black/80 px-4 py-3 backdrop-blur-md md:hidden">
-              <nav className="flex flex-col gap-2 text-sm text-white/90">
-                <Link href="/" onClick={() => setMobileNavOpen(false)}>
-                  Home
-                </Link>
-                <Link href="#featured" onClick={() => setMobileNavOpen(false)}>
-                  Featured
-                </Link>
-                <Link
-                  href="/properties"
-                  onClick={() => setMobileNavOpen(false)}
-                >
-                  Properties
-                </Link>
-                <Link href="#about" onClick={() => setMobileNavOpen(false)}>
-                  About
-                </Link>
-                <Link href="#faq" onClick={() => setMobileNavOpen(false)}>
-                  FAQ
-                </Link>
-                <Link
-                  href="#contact-form"
-                  onClick={() => setMobileNavOpen(false)}
-                >
-                  Contact
-                </Link>
-              </nav>
-            </div>
-          )}
-        </header>
+        <Header overlay />
 
         {/* Subtle Oversized Background Wordmark */}
         <div
@@ -378,43 +284,7 @@ export default function HomeShowcase() {
       <FaqSection />
 
       {/* Section 6: Reusable Contact / Enquiry Section (max-w-7xl) */}
-      <section
-        id="contact-form"
-        className="border-t border-[#ebe9e3] bg-[#faf9f6] py-12 sm:py-20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-10">
-            <div className="min-w-0">
-              <SectionHeading
-                eyebrow="Private Advisory"
-                title="Schedule a Private Viewing or Enquiry"
-                description="Have a question about one of our featured residences or want to arrange a guided site visit? Select a property and send your details to our advisory team."
-              />
-
-              <div className="mt-6 space-y-2.5 rounded-2xl border border-[#e6e2da] bg-white p-4 text-xs text-[#4a4945] sm:mt-8 sm:space-y-3 sm:p-6">
-                <p>
-                  <span className="font-semibold text-[#1a1a18]">
-                    Advisory Office:
-                  </span>{' '}
-                  Sector 150, Noida, Uttar Pradesh 201310
-                </p>
-                <p className="break-all sm:break-normal">
-                  <span className="font-semibold text-[#1a1a18]">Email:</span>{' '}
-                  advisory@pantheraproperties.example
-                </p>
-                <p>
-                  <span className="font-semibold text-[#1a1a18]">Phone:</span>{' '}
-                  +91 98765 43210 (Mon–Sat, 9:30 AM – 6:30 PM IST)
-                </p>
-              </div>
-            </div>
-
-            <div className="min-w-0 rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-8">
-              <EnquiryForm />
-            </div>
-          </div>
-        </div>
-      </section>
+      <ContactAdvisorySection />
     </>
   );
 }

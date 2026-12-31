@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { LogoMark } from '@/components/common/BrandLogo';
 
 export default function Footer() {
   return (
@@ -10,9 +11,7 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#b56b45] text-xs font-bold text-white">
-                PP
-              </span>
+              <LogoMark className="h-8 w-8" />
               <span className="text-sm font-semibold tracking-[0.18em] text-white uppercase">
                 PANTHERA
               </span>
@@ -44,7 +43,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#about" className="transition hover:text-white">
+                <Link href="/about" className="transition hover:text-white">
                   About Panthera
                 </Link>
               </li>
@@ -55,7 +54,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#contact-form"
+                  href="/contact"
                   className="transition hover:text-white"
                 >
                   Contact Advisory
@@ -93,8 +92,8 @@ export default function Footer() {
         aria-hidden="true"
         className="mx-auto max-w-7xl overflow-hidden px-4 pt-2 pb-4 select-none sm:px-6 lg:px-8"
       >
-        <p className="font-display text-center text-[18vw] leading-[0.82] font-normal tracking-[0.06em] text-white/10 uppercase sm:text-[14vw]">
-          PRATHAM
+        <p className="font-display text-center text-[15.5vw] leading-[0.82] font-normal tracking-[0.06em] text-white/10 uppercase sm:text-[12.5vw]">
+          PANTHERA
         </p>
       </div>
     </footer>
