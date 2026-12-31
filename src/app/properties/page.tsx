@@ -45,7 +45,7 @@ export default function PropertiesListingPage({
     <div className="flex min-h-screen flex-col bg-[#faf9f6] text-[#1a1a18]">
       <Header />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-12 lg:px-0">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:py-12">
         <div className="mb-5 max-w-2xl sm:mb-8">
           <h1 className="text-2xl font-light tracking-tight text-[#1a1a18] sm:text-4xl">
             Browse Verified Properties

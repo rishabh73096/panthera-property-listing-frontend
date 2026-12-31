@@ -109,7 +109,7 @@ export default function PropertyDetailsClient({
     <div className="flex min-h-screen flex-col bg-[#faf9f6] text-[#1a1a18]">
       <Header />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-12 lg:px-0">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:py-12">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
