@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import MotionReveal from './MotionReveal';
 import SectionHeading from './SectionHeading';
 
 interface FaqItem {
@@ -53,7 +54,7 @@ export default function FaqSection() {
     >
       <div className="mx-auto max-w-7xl px-4">
         <div className="grid gap-10 lg:grid-cols-[0.88fr_1.32fr] lg:items-start lg:gap-14">
-          <div className="min-w-0">
+          <MotionReveal direction="left" className="min-w-0">
             <SectionHeading
               title="Clear Answers Before You Decide"
               description="Everything you need to know about browsing verified residences, scheduling site visits, and submitting enquiries."
@@ -74,9 +75,9 @@ export default function FaqSection() {
                 Talk to Advisory &rarr;
               </Link>
             </div>
-          </div>
+          </MotionReveal>
 
-          <div className="min-w-0 space-y-3">
+          <MotionReveal direction="up" delayMs={90} className="min-w-0 space-y-3">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openIndex === idx;
               const num = String(idx + 1).padStart(2, '0');
@@ -136,7 +137,7 @@ export default function FaqSection() {
                 </div>
               );
             })}
-          </div>
+          </MotionReveal>
         </div>
       </div>
     </section>

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import FaqSection from '@/components/common/FaqSection';
+import MotionReveal from '@/components/common/MotionReveal';
 import SectionHeading from '@/components/common/SectionHeading';
 import SplitActionLink from '@/components/common/SplitActionLink';
 import Header from '@/components/layout/Header';
@@ -154,17 +155,19 @@ export default function HomeShowcase() {
       <section id="about" className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid items-stretch gap-8 lg:grid-cols-[320px_1fr_240px] lg:gap-10">
-            <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#eaeae6] lg:aspect-auto lg:h-full">
-              <Image
-                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80"
-                alt="Architectural residence exterior"
-                fill
-                sizes="(max-width: 1024px) 100vw, 320px"
-                className="object-cover transition duration-700 group-hover:scale-[1.04]"
-              />
-            </div>
+            <MotionReveal direction="left" className="h-full">
+              <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#eaeae6] lg:aspect-auto lg:h-full">
+                <Image
+                  src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80"
+                  alt="Architectural residence exterior"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 320px"
+                  className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                />
+              </div>
+            </MotionReveal>
 
-            <div className="min-w-0 max-w-xl">
+            <MotionReveal direction="up" delayMs={90} className="min-w-0 max-w-xl">
               <SectionHeading
                 title="Verified Homes Built for Everyday Living."
                 description="Panthera lists verified residential apartments, villas, independent homes, and plots across Nagpur and India's key growth corridors with transparent INR pricing."
@@ -206,9 +209,9 @@ export default function HomeShowcase() {
                   </p>
                 </div>
               </div>
-            </div>
+            </MotionReveal>
 
-            <div className="hidden self-end lg:block">
+            <MotionReveal direction="right" delayMs={160} className="hidden self-end lg:block">
               <div className="group relative aspect-[11/12] w-full overflow-hidden rounded-lg bg-[#eaeae6]">
                 <Image
                   src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=700&q=80"
@@ -218,62 +221,70 @@ export default function HomeShowcase() {
                   className="object-cover grayscale transition duration-700 group-hover:scale-[1.04]"
                 />
               </div>
-            </div>
+            </MotionReveal>
           </div>
         </div>
       </section>
 
-      {/* Section 3: Spaces Made for Exceptional Living (max-w-7xl) */}
+      {/* Section 3: Featured Residences (max-w-7xl) */}
       <section
         id="featured"
         className="border-t border-[#ebe9e3] bg-[#faf9f6] py-16 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-md">
-              <SectionHeading title="Featured Residences" />
+          <MotionReveal direction="up">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-md">
+                <SectionHeading title="Featured Residences" />
+              </div>
+
+              <SplitActionLink href="/properties" label="View All" />
             </div>
+          </MotionReveal>
 
-            <SplitActionLink href="/properties" label="View All" />
-          </div>
-
-          <FeaturedProperties />
+          <MotionReveal direction="up" delayMs={100}>
+            <FeaturedProperties />
+          </MotionReveal>
         </div>
       </section>
 
       {/* Section 4: Words From Those Who Stayed (max-w-7xl) */}
       <section className="border-t border-[#ebe9e3] bg-[#f4f1ea]/55 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4">
-          <div className="max-w-sm">
-            <SectionHeading title="Words From Those Who Stayed" />
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
-            <div className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-[#eaeae6] lg:col-span-3 lg:aspect-auto lg:min-h-[220px]">
-              <Image
-                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80"
-                alt="Architectural detail"
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="object-cover transition duration-700 group-hover:scale-[1.04]"
-              />
+          <MotionReveal direction="up">
+            <div className="max-w-sm">
+              <SectionHeading title="Words From Those Who Stayed" />
             </div>
+          </MotionReveal>
 
-            <TestimonialCard {...TESTIMONIALS[0]} className="lg:col-span-6" />
-            <TestimonialCard {...TESTIMONIALS[1]} className="lg:col-span-3" />
-            <TestimonialCard {...TESTIMONIALS[2]} className="lg:col-span-3" />
-            <TestimonialCard {...TESTIMONIALS[3]} className="lg:col-span-6" />
+          <MotionReveal direction="up" delayMs={100}>
+            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
+              <div className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-[#eaeae6] lg:col-span-3 lg:aspect-auto lg:min-h-[220px]">
+                <Image
+                  src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80"
+                  alt="Architectural detail"
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                />
+              </div>
 
-            <div className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-[#eaeae6] lg:col-span-3 lg:aspect-auto lg:min-h-[220px]">
-              <Image
-                src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=700&q=80"
-                alt="Courtyard residence"
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="object-cover transition duration-700 group-hover:scale-[1.04]"
-              />
+              <TestimonialCard {...TESTIMONIALS[0]} className="lg:col-span-6" />
+              <TestimonialCard {...TESTIMONIALS[1]} className="lg:col-span-3" />
+              <TestimonialCard {...TESTIMONIALS[2]} className="lg:col-span-3" />
+              <TestimonialCard {...TESTIMONIALS[3]} className="lg:col-span-6" />
+
+              <div className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-[#eaeae6] lg:col-span-3 lg:aspect-auto lg:min-h-[220px]">
+                <Image
+                  src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=700&q=80"
+                  alt="Courtyard residence"
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                />
+              </div>
             </div>
-          </div>
+          </MotionReveal>
         </div>
       </section>
 

@@ -1,3 +1,4 @@
+import MotionReveal from '@/components/common/MotionReveal';
 import SectionHeading from '@/components/common/SectionHeading';
 import EnquiryForm from '@/components/properties/EnquiryForm';
 
@@ -15,7 +16,7 @@ export default function ContactAdvisorySection({
     >
       <div className="mx-auto max-w-7xl px-4">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-10">
-          <div className="min-w-0">
+          <MotionReveal direction="left" className="min-w-0">
             <SectionHeading
               title="Schedule a Private Viewing or Enquiry"
               description="Have a question about one of our featured residences or want to arrange a guided site visit? Select a property and send your details to our advisory team."
@@ -37,11 +38,11 @@ export default function ContactAdvisorySection({
                 +91 98765 43210 (Mon–Sat, 9:30 AM – 6:30 PM IST)
               </p>
             </div>
-          </div>
+          </MotionReveal>
 
-          <div className="min-w-0 rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-8">
+          <MotionReveal direction="up" delayMs={90} className="min-w-0 rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-8">
             <EnquiryForm />
-          </div>
+          </MotionReveal>
         </div>
       </div>
     </section>
