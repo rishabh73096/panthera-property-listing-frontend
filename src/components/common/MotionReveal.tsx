@@ -11,16 +11,8 @@ interface MotionRevealProps {
   className?: string;
 }
 
-const HIDDEN_TRANSFORM: Record<RevealDirection, string> = {
-  up: 'translate-y-7 scale-[0.985] opacity-0 blur-[2px]',
-  left: '-translate-x-7 scale-[0.985] opacity-0 blur-[2px]',
-  right: 'translate-x-7 scale-[0.985] opacity-0 blur-[2px]',
-  scale: 'scale-[0.96] opacity-0 blur-[2px]',
-};
-
 export default function MotionReveal({
   children,
-  direction = 'up',
   delayMs = 0,
   className = '',
 }: MotionRevealProps) {
@@ -60,12 +52,10 @@ export default function MotionReveal({
       ref={ref}
       style={{
         transitionDelay: `${delayMs}ms`,
-        transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
       }}
-      className={`transition-all duration-[1050ms] will-change-transform motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:blur-0 motion-reduce:transition-none ${
-        visible
-          ? 'translate-x-0 translate-y-0 scale-100 opacity-100 blur-0'
-          : HIDDEN_TRANSFORM[direction]
+      className={`transition-[opacity,transform] duration-700 motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none ${
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
       } ${className}`}
     >
       {children}
