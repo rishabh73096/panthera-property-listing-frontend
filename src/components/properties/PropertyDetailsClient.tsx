@@ -1,0 +1,433 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import axios from 'axios';
+import Footer from '@/components/layout/Footer';
+import Header from '@/components/layout/Header';
+import EnquiryForm from '@/components/properties/EnquiryForm';
+import { getPropertyById } from '@/services/propertyService';
+import type { Property } from '@/types';
+import { formatArea, formatCompactINR, formatINR } from '@/utils/formatters';
+
+interface PropertyDetailsClientProps {
+  propertyId: string;
+  initialProperty: Property | null;
+}
+
+const NEIGHBORHOOD_HIGHLIGHTS = [
+  {
+    title: 'Transit & Road Connectivity',
+    detail:
+      'Direct access to major arterial expressways, metro corridors, and business hubs.',
+  },
+  {
+    title: 'Social Infrastructure',
+    detail:
+      'Established schools, multi-specialty hospitals, and retail centers within short driving distance.',
+  },
+  {
+    title: 'Title & RERA Readiness',
+    detail:
+      'Structured documentation review, RERA compliance verification, and clear ownership history.',
+  },
+  {
+    title: 'Open Green Ratio',
+    detail:
+      'Thoughtfully planned residential surroundings prioritizing natural light, cross-ventilation, and parks.',
+  },
+];
+
+const BUYER_CHECKLIST = [
+  'Sanctioned building layout & occupancy/completion certificate review',
+  'Home loan pre-approval support with leading Indian scheduled banks',
+  'Transparent stamp duty, registration, and maintenance fee breakdown',
+];
+
+export default function PropertyDetailsClient({
+  propertyId,
+  initialProperty,
+}: PropertyDetailsClientProps) {
+  const [property, setProperty] = useState<Property | null>(initialProperty);
+  const [loading, setLoading] = useState<boolean>(!initialProperty);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [imageFailed, setImageFailed] = useState(false);
+
+  useEffect(() => {
+    if (initialProperty || !propertyId) {
+      return;
+    }
+
+    let active = true;
+
+    void getPropertyById(propertyId)
+      .then((res) => {
+        if (active) {
+          setProperty(res.data);
+          setErrorMessage(null);
+          setImageFailed(false);
+        }
+      })
+      .catch((error: unknown) => {
+        if (!active) {
+          return;
+        }
+
+        let message = 'Unable to load property details.';
+        if (axios.isAxiosError<{ message?: string }>(error)) {
+          if (error.response?.status === 404) {
+            message =
+              'This property listing could not be found or is no longer active.';
+          } else if (error.response?.status === 400) {
+            message = 'The requested property ID is invalid.';
+          } else if (error.response?.data?.message) {
+            message = error.response.data.message;
+          }
+        }
+        setErrorMessage(message);
+        setProperty(null);
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [propertyId, initialProperty]);
+
+  const pricePerSqFt =
+    property && property.area > 0
+      ? Math.round(property.price / property.area)
+      : null;
+
+  return (
+    <div className="flex min-h-screen flex-col bg-[#faf9f6] text-[#1a1a18]">
+      <Header />
+
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        {/* Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6e6d68]"
+        >
+          <Link href="/" className="transition hover:text-[#b56b45]">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/properties" className="transition hover:text-[#b56b45]">
+            Properties
+          </Link>
+          {property && (
+            <>
+              <span aria-hidden="true">/</span>
+              <span className="truncate font-semibold text-[#1a1a18]">
+                {property.title}
+              </span>
+            </>
+          )}
+        </nav>
+
+        {loading && (
+          <div className="mt-6 space-y-6">
+            <div className="aspect-[16/9] w-full animate-pulse rounded-2xl bg-[#eae7df]" />
+            <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
+              <div className="space-y-4 rounded-2xl border border-[#e6e2da] bg-white p-6">
+                <div className="h-8 w-1/3 animate-pulse rounded bg-[#eae7df]" />
+                <div className="h-5 w-2/3 animate-pulse rounded bg-[#f2efe8]" />
+                <div className="h-24 w-full animate-pulse rounded bg-[#f2efe8]" />
+              </div>
+              <div className="h-72 animate-pulse rounded-2xl border border-[#e6e2da] bg-white" />
+            </div>
+          </div>
+        )}
+
+        {!loading && errorMessage && (
+          <div
+            role="alert"
+            className="mt-8 rounded-2xl border border-rose-200 bg-white p-10 text-center shadow-xs"
+          >
+            <h1 className="text-xl font-semibold text-[#1a1a18]">
+              Property Unavailable
+            </h1>
+            <p className="mt-2 text-sm text-[#5a5954]">{errorMessage}</p>
+            <Link
+              href="/properties"
+              className="mt-5 inline-flex rounded-md bg-[#b56b45] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#9f5b38]"
+            >
+              Return to All Properties
+            </Link>
+          </div>
+        )}
+
+        {!loading && !errorMessage && property && (
+          <div className="mt-6 space-y-8">
+            {/* Hero Property Showcase Image */}
+            <div className="relative aspect-[16/9] max-h-[520px] w-full overflow-hidden rounded-2xl border border-[#e6e2da] bg-[#eae7df]">
+              {property.image && !imageFailed ? (
+                <Image
+                  src={property.image}
+                  alt={`${property.title} in ${property.locality}, ${property.city}`}
+                  fill
+                  priority
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  onError={() => setImageFailed(true)}
+                  className="object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[#6e6d68]">
+                  <span className="text-sm font-medium">
+                    Property image unavailable
+                  </span>
+                </div>
+              )}
+
+              <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                {property.isFeatured && (
+                  <span className="rounded-full bg-[#b56b45] px-3.5 py-1 text-xs font-semibold text-white shadow-xs">
+                    Featured Residence
+                  </span>
+                )}
+                <span className="rounded-full bg-[#1d1c19]/80 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-xs">
+                  {property.status}
+                </span>
+              </div>
+            </div>
+
+            {/* Main Two-Column Content */}
+            <div className="grid gap-8 lg:grid-cols-[1fr_380px] lg:items-start">
+              <div className="space-y-6">
+                {/* Price & Core Specifications */}
+                <section className="rounded-2xl border border-[#e6e2da] bg-white p-6 sm:p-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-3">
+                    <div>
+                      <p className="text-3xl font-semibold tracking-tight text-[#1a1a18] sm:text-4xl">
+                        {formatINR(property.price)}
+                      </p>
+                      <p className="mt-1 text-xs font-medium text-[#6e6d68]">
+                        Approx. {formatCompactINR(property.price)}
+                        {pricePerSqFt
+                          ? ` • ${formatINR(pricePerSqFt)} / sq. ft.`
+                          : ''}
+                      </p>
+                    </div>
+                    <span className="rounded-full border border-[#e8d5c9] bg-[#faf4f0] px-3.5 py-1 text-xs font-semibold text-[#8c4c2c]">
+                      {property.propertyType}
+                    </span>
+                  </div>
+
+                  <h1 className="mt-4 text-2xl font-light tracking-tight text-[#1a1a18] sm:text-3xl">
+                    {property.title}
+                  </h1>
+                  <p className="mt-1.5 text-sm text-[#5a5954]">
+                    {property.locality}, {property.city}, India
+                  </p>
+
+                  <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-[#efece5] pt-6 sm:grid-cols-4">
+                    <div className="rounded-xl bg-[#faf9f6] p-3.5">
+                      <dt className="text-[11px] font-medium text-[#6e6d68] uppercase">
+                        Configuration
+                      </dt>
+                      <dd className="mt-1 text-sm font-semibold text-[#1a1a18]">
+                        {property.bhk} BHK
+                      </dd>
+                    </div>
+                    <div className="rounded-xl bg-[#faf9f6] p-3.5">
+                      <dt className="text-[11px] font-medium text-[#6e6d68] uppercase">
+                        Super Area
+                      </dt>
+                      <dd className="mt-1 text-sm font-semibold text-[#1a1a18]">
+                        {formatArea(property.area)}
+                      </dd>
+                    </div>
+                    <div className="rounded-xl bg-[#faf9f6] p-3.5">
+                      <dt className="text-[11px] font-medium text-[#6e6d68] uppercase">
+                        Possession
+                      </dt>
+                      <dd className="mt-1 text-sm font-semibold text-[#1a1a18]">
+                        {property.status}
+                      </dd>
+                    </div>
+                    <div className="rounded-xl bg-[#faf9f6] p-3.5">
+                      <dt className="text-[11px] font-medium text-[#6e6d68] uppercase">
+                        Furnishing
+                      </dt>
+                      <dd className="mt-1 text-sm font-semibold text-[#1a1a18]">
+                        {property.furnishing || 'Not specified'}
+                      </dd>
+                    </div>
+                  </dl>
+                </section>
+
+                {/* Architectural Overview / Description */}
+                <section className="rounded-2xl border border-[#e6e2da] bg-white p-6 sm:p-8">
+                  <h2 className="text-lg font-medium text-[#1a1a18]">
+                    About this Residence
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-[#4a4945] sm:text-base">
+                    {property.description}
+                  </p>
+                </section>
+
+                {/* Amenities */}
+                <section className="rounded-2xl border border-[#e6e2da] bg-white p-6 sm:p-8">
+                  <h2 className="text-lg font-medium text-[#1a1a18]">
+                    Amenities &amp; Lifestyle
+                  </h2>
+                  {property.amenities.length > 0 ? (
+                    <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {property.amenities.map((amenity) => (
+                        <li
+                          key={amenity}
+                          className="flex items-center gap-3 rounded-xl border border-[#efece5] bg-[#faf9f6] px-4 py-3 text-sm font-medium text-[#2f2e2a]"
+                        >
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#f4e4da] text-xs font-bold text-[#b56b45]">
+                            &#10003;
+                          </span>
+                          {amenity}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-3 text-sm text-[#6e6d68]">
+                      No amenities listed for this property.
+                    </p>
+                  )}
+                </section>
+
+                {/* Static Neighborhood & Connectivity Advisory */}
+                <section className="rounded-2xl border border-[#e6e2da] bg-white p-6 sm:p-8">
+                  <p className="text-xs font-semibold tracking-widest text-[#b56b45] uppercase">
+                    Location &amp; Advisory
+                  </p>
+                  <h2 className="mt-1 text-lg font-medium text-[#1a1a18]">
+                    Neighborhood &amp; Living Standards in {property.city}
+                  </h2>
+
+                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                    {NEIGHBORHOOD_HIGHLIGHTS.map((item) => (
+                      <div
+                        key={item.title}
+                        className="rounded-xl border border-[#efece5] bg-[#faf9f6] p-4"
+                      >
+                        <h3 className="text-sm font-semibold text-[#1a1a18]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#5a5954]">
+                          {item.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-6 rounded-xl border border-[#e8d5c9] bg-[#faf4f0] p-5">
+                    <h3 className="text-xs font-semibold tracking-wider text-[#8c4c2c] uppercase">
+                      Panthera Buyer Assurance Checklist
+                    </h3>
+                    <ul className="mt-3 space-y-2 text-xs text-[#4a4945]">
+                      {BUYER_CHECKLIST.map((point) => (
+                        <li key={point} className="flex items-start gap-2">
+                          <span className="font-bold text-[#b56b45]">&bull;</span>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
+
+                {/* Public Enquiry Form */}
+                <section
+                  id="enquiry-form"
+                  className="rounded-2xl border border-[#e6e2da] bg-white p-6 sm:p-8"
+                >
+                  <p className="text-xs font-semibold tracking-widest text-[#b56b45] uppercase">
+                    Direct Enquiry
+                  </p>
+                  <h2 className="mt-1 text-xl font-medium text-[#1a1a18]">
+                    Interested in this Property?
+                  </h2>
+                  <p className="mt-1.5 mb-6 text-sm text-[#5a5954]">
+                    Share your contact details below to connect with our
+                    advisory team regarding{' '}
+                    <span className="font-medium text-[#1a1a18]">
+                      {property.title}
+                    </span>
+                    .
+                  </p>
+                  <EnquiryForm
+                    propertyId={property._id}
+                    propertyTitle={property.title}
+                  />
+                </section>
+              </div>
+
+              {/* Sticky Right Advisory Sidebar */}
+              <aside className="space-y-5 lg:sticky lg:top-24">
+                <div className="overflow-hidden rounded-2xl border border-[#e6e2da] bg-white">
+                  <div className="bg-[#b56b45] px-6 py-4 text-white">
+                    <p className="text-[11px] font-semibold tracking-wider text-white/85 uppercase">
+                      Panthera Private Advisory
+                    </p>
+                    <h2 className="mt-1 text-lg font-medium">
+                      Request a Private Viewing
+                    </h2>
+                  </div>
+
+                  <div className="p-6">
+                    <p className="text-sm leading-relaxed text-[#4a4945]">
+                      Schedule a guided tour or request detailed floor plans for{' '}
+                      <span className="font-semibold text-[#1a1a18]">
+                        {property.title}
+                      </span>
+                      .
+                    </p>
+
+                    <div className="mt-5 space-y-2.5 rounded-xl border border-[#efece5] bg-[#faf9f6] p-4 text-xs text-[#4a4945]">
+                      <p>
+                        <span className="font-semibold text-[#1a1a18]">
+                          Location:
+                        </span>{' '}
+                        {property.locality}, {property.city}
+                      </p>
+                      <p>
+                        <span className="font-semibold text-[#1a1a18]">
+                          Advisory Desk:
+                        </span>{' '}
+                        +91 98765 43210
+                      </p>
+                      <p>
+                        <span className="font-semibold text-[#1a1a18]">
+                          Hours:
+                        </span>{' '}
+                        Mon–Sat, 9:30 AM – 6:30 PM IST
+                      </p>
+                    </div>
+
+                    <a
+                      href="#enquiry-form"
+                      className="mt-5 inline-flex w-full items-center justify-center rounded-md bg-[#b56b45] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9f5b38]"
+                    >
+                      Send Enquiry &darr;
+                    </a>
+
+                    <Link
+                      href="/properties"
+                      className="mt-3 inline-flex w-full items-center justify-center rounded-md border border-[#dedad0] bg-white px-4 py-2.5 text-xs font-semibold text-[#3a3935] transition hover:border-[#b56b45] hover:text-[#b56b45]"
+                    >
+                      &larr; Browse More Properties
+                    </Link>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        )}
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
