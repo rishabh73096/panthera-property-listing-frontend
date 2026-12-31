@@ -13,7 +13,7 @@ export default function ContactAdvisorySection({
       id={id}
       className="border-t border-[#ebe9e3] bg-[#faf9f6] py-12 sm:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-0">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-10">
           <div className="min-w-0">
             <SectionHeading
