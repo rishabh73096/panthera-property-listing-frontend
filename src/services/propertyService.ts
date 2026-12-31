@@ -7,9 +7,6 @@ import type {
   UpdatePropertyPayload,
 } from '@/types';
 
-/**
- * Fetch a paginated list of active properties with optional search, filter, and sort params.
- */
 export async function getProperties(
   filters?: PropertyFilters
 ): Promise<PaginatedPropertiesResponse> {
@@ -20,9 +17,6 @@ export async function getProperties(
   return response.data;
 }
 
-/**
- * Fetch a single active property record by its MongoDB ObjectId.
- */
 export async function getPropertyById(
   id: string
 ): Promise<SinglePropertyResponse> {
@@ -34,9 +28,6 @@ export async function getPropertyById(
   return response.data;
 }
 
-/**
- * Create a new property listing.
- */
 export async function createProperty(
   payload: CreatePropertyPayload
 ): Promise<SinglePropertyResponse> {
@@ -48,9 +39,6 @@ export async function createProperty(
   return response.data;
 }
 
-/**
- * Update an existing property listing with partial or full fields.
- */
 export async function updateProperty(
   id: string,
   payload: UpdatePropertyPayload
@@ -64,9 +52,6 @@ export async function updateProperty(
   return response.data;
 }
 
-/**
- * Soft-delete an active property listing (sets isActive=false on the backend).
- */
 export async function deleteProperty(
   id: string
 ): Promise<SinglePropertyResponse> {

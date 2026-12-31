@@ -7,9 +7,6 @@ import type {
   SingleEnquiryResponse,
 } from '@/types';
 
-/**
- * Submit a new enquiry for an active property.
- */
 export async function createEnquiry(
   payload: CreateEnquiryPayload
 ): Promise<SingleEnquiryResponse> {
@@ -17,9 +14,6 @@ export async function createEnquiry(
   return response.data;
 }
 
-/**
- * Fetch paginated enquiries with optional status, property, search, and sort filters.
- */
 export async function getEnquiries(
   filters?: EnquiryFilters
 ): Promise<PaginatedEnquiriesResponse> {
@@ -30,9 +24,6 @@ export async function getEnquiries(
   return response.data;
 }
 
-/**
- * Fetch a single enquiry record by its MongoDB ObjectId.
- */
 export async function getEnquiryById(
   id: string
 ): Promise<SingleEnquiryResponse> {
@@ -44,9 +35,6 @@ export async function getEnquiryById(
   return response.data;
 }
 
-/**
- * Update the workflow status of an existing enquiry.
- */
 export async function updateEnquiryStatus(
   id: string,
   status: EnquiryStatus
@@ -60,9 +48,6 @@ export async function updateEnquiryStatus(
   return response.data;
 }
 
-/**
- * Delete an enquiry record by its MongoDB ObjectId.
- */
 export async function deleteEnquiry(
   id: string
 ): Promise<SingleEnquiryResponse> {
