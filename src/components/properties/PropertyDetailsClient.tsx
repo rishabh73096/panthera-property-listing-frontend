@@ -303,10 +303,7 @@ export default function PropertyDetailsClient({
 
                 {/* Static Neighborhood & Connectivity Advisory */}
                 <section className="rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-8">
-                  <p className="text-xs font-semibold tracking-widest text-[#b56b45] uppercase">
-                    Location &amp; Advisory
-                  </p>
-                  <h2 className="mt-1 text-base font-medium text-[#1a1a18] sm:text-lg">
+                  <h2 className="text-base font-semibold text-[#1a1a18] sm:text-lg">
                     Neighborhood &amp; Living Standards in {property.city}
                   </h2>
 
@@ -346,10 +343,7 @@ export default function PropertyDetailsClient({
                   id="enquiry-form"
                   className="rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-8"
                 >
-                  <p className="text-xs font-semibold tracking-widest text-[#b56b45] uppercase">
-                    Direct Enquiry
-                  </p>
-                  <h2 className="mt-1 text-lg font-medium text-[#1a1a18] sm:text-xl">
+                  <h2 className="text-lg font-semibold text-[#1a1a18] sm:text-xl">
                     Interested in this Property?
                   </h2>
                   <p className="mt-1.5 mb-5 text-xs text-[#5a5954] sm:mb-6 sm:text-sm">
@@ -411,7 +405,7 @@ export default function PropertyDetailsClient({
 
                     <a
                       href="#enquiry-form"
-                      className="mt-5 inline-flex w-full items-center justify-center rounded-md bg-[#b56b45] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9f5b38]"
+                      className="mt-5 inline-flex w-full items-center justify-center rounded-md bg-[#9f5430] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#8a4726]"
                     >
                       Send Enquiry &darr;
                     </a>

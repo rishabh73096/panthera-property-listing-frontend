@@ -76,11 +76,8 @@ export default function AboutPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
               <div>
-                <p className="text-xs font-semibold tracking-[0.22em] text-[#b56b45] uppercase">
-                  About Panthera
-                </p>
-                <h1 className="mt-3 text-3xl font-light tracking-tight text-[#1a1a18] sm:text-5xl sm:leading-[1.12]">
-                  Curating Homes Built Around Calm, Light &amp; Longevity.
+                <h1 className="text-3xl font-light tracking-tight text-[#1a1a18] sm:text-5xl sm:leading-[1.12]">
+                  Homes Built Around Light, Space &amp; Clear Titles.
                 </h1>
                 <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#5a5954] sm:text-base">
                   Panthera Properties was created to replace noisy, unverified
@@ -168,10 +165,7 @@ export default function AboutPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
               <div className="lg:sticky lg:top-24">
-                <p className="text-xs font-semibold tracking-[0.22em] text-[#b56b45] uppercase">
-                  Our Standard
-                </p>
-                <h2 className="mt-2 text-2xl font-light tracking-tight text-[#1a1a18] sm:text-3xl">
+                <h2 className="text-2xl font-light tracking-tight text-[#1a1a18] sm:text-3xl">
                   How Every Residence Earns a Place in Our Catalog
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#5a5954]">
@@ -219,10 +213,7 @@ export default function AboutPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-xl">
-                <p className="text-xs font-semibold tracking-[0.22em] text-[#b56b45] uppercase">
-                  Presence
-                </p>
-                <h2 className="mt-2 text-2xl font-light tracking-tight text-[#1a1a18] sm:text-3xl">
+                <h2 className="text-2xl font-light tracking-tight text-[#1a1a18] sm:text-3xl">
                   India&apos;s Prime Residential Corridors
                 </h2>
               </div>

@@ -24,7 +24,7 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${SITE_NAME} | Curated Residential Real Estate in India`,
+    default: `${SITE_NAME} | Verified Residential Real Estate in Nagpur & India`,
     template: `%s | ${SITE_NAME}`,
   },
   description:
@@ -43,13 +43,13 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: 'en_IN',
     url: siteUrl,
-    title: `${SITE_NAME} | Curated Residential Real Estate in India`,
+    title: `${SITE_NAME} | Verified Residential Real Estate in Nagpur & India`,
     description:
       'Explore verified apartments, villas, independent houses, and residential plots across India.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${SITE_NAME} | Curated Residential Real Estate in India`,
+    title: `${SITE_NAME} | Verified Residential Real Estate in Nagpur & India`,
     description:
       'Explore verified apartments, villas, independent houses, and residential plots across India.',
   },

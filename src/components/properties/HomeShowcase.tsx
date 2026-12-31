@@ -16,7 +16,7 @@ const TESTIMONIALS = [
     name: 'Aarav M.',
     role: 'Homeowner · Civil Lines, Nagpur',
     quote:
-      'Exploring residences through Panthera felt effortless from day one. Every listing detail was transparent, verified, and thoughtfully curated—making our family move smooth and confident.',
+      'Every floor plan, carpet area figure, and possession detail matched what we saw during our site visit in Civil Lines. Buying our 3 BHK felt straightforward.',
     initials: 'AM',
     avatarBgClass: 'bg-[#14532d]',
   },
@@ -24,19 +24,19 @@ const TESTIMONIALS = [
     name: 'Meera S.',
     role: 'Villa Buyer · Dharampeth, Nagpur',
     quote:
-      'The attention to architectural detail and clear pricing made our decision simple. Quiet, refined, and genuinely helpful.',
+      'Clear INR pricing with no surprise brokerage add-ons made our family decision easy.',
   },
   {
     name: 'Rohan K.',
     role: 'Investor · Wardha Road, Nagpur',
     quote:
-      'We shortlisted three properties in a single weekend and scheduled our site visit immediately.',
+      'We compared three plots near MIHAN over a weekend and booked our site inspection right away.',
   },
   {
     name: 'Ananya & Vikram',
     role: 'Residence Owners · Ramdaspeth, Nagpur',
     quote:
-      'There is a clarity here you rarely find in real estate portals. From verified configurations to neighborhood insights, everything helps you focus on finding the right home.',
+      'Having verified RERA status, real neighborhood notes, and direct advisory in one place saved us weeks of back-and-forth calls.',
     initials: 'AV',
     avatarBgClass: 'bg-[#b56b45]',
   },
@@ -86,9 +86,6 @@ export default function HomeShowcase() {
         <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-20 pb-8 sm:px-6 sm:pt-32 sm:pb-12 lg:px-8 lg:pb-16">
           <div className="animate-fade-up flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-8">
             <div className="min-w-0 max-w-xl">
-              <p className="mb-2 text-[11px] font-semibold tracking-[0.2em] text-[#e8b498] uppercase sm:hidden">
-                Curated Residences
-              </p>
               <h1 className="font-display text-4xl leading-[1.02] font-normal tracking-tight text-white sm:text-6xl lg:text-7xl">
                 Where Luxury
                 <br />
@@ -140,9 +137,9 @@ export default function HomeShowcase() {
                 />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] text-white/80">Curated Collection</p>
+                <p className="text-[11px] text-white/85">Featured Villas</p>
                 <p className="mt-0.5 text-sm leading-snug font-medium">
-                  Private Villas, Extraordinary Living
+                  Independent Homes &amp; Villas
                 </p>
                 <span className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-white/95">
                   View Properties &rarr;
@@ -169,8 +166,8 @@ export default function HomeShowcase() {
 
             <div className="min-w-0 max-w-xl">
               <SectionHeading
-                title="We Create Places Worth Remembering."
-                description="Panthera curates exceptional residential apartments, villas, independent homes, and plots across India's prime growth corridors—combining transparent pricing with verified details."
+                title="Verified Homes Built for Everyday Living."
+                description="Panthera lists verified residential apartments, villas, independent homes, and plots across Nagpur and India's key growth corridors with transparent INR pricing."
               />
 
               <div className="mt-6">
@@ -190,12 +187,12 @@ export default function HomeShowcase() {
                 </div>
                 <div>
                   <p className="text-xl font-light text-[#1a1a18] sm:text-3xl">
-                    24/7
+                    Mon–Sat
                   </p>
                   <p className="mt-1 text-[10px] leading-tight tracking-wider text-[#6e6d68] uppercase sm:text-[11px]">
-                    Advisory
+                    Direct
                     <br />
-                    Support
+                    Advisory
                   </p>
                 </div>
                 <div>
@@ -234,7 +231,7 @@ export default function HomeShowcase() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-md">
-              <SectionHeading title="Spaces Made for Exceptional Living" />
+              <SectionHeading title="Featured Residences" />
             </div>
 
             <SplitActionLink href="/properties" label="View All" />

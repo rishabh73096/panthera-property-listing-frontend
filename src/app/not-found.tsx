@@ -9,10 +9,10 @@ export default function NotFoundPage() {
 
       <main className="flex flex-1 items-center justify-center px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-lg text-center">
-          <p className="text-xs font-semibold tracking-[0.22em] text-[#b56b45] uppercase">
-            Error 404
+          <p className="font-display text-5xl font-light text-[#b56b45] sm:text-6xl">
+            404
           </p>
-          <h1 className="mt-3 text-4xl font-light tracking-tight text-[#1a1a18] sm:text-5xl">
+          <h1 className="mt-2 text-3xl font-light tracking-tight text-[#1a1a18] sm:text-4xl">
             Page Not Found
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-[#5a5954] sm:text-base">

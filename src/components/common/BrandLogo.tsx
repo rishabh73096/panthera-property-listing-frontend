@@ -111,7 +111,7 @@ export default function BrandLogo({
           </span>
           {showSubtitle && (
             <span className={`block text-[11px] font-medium ${subtitleColor}`}>
-              Curated Indian Real Estate
+              Verified Homes &amp; Plots
             </span>
           )}
         </div>
