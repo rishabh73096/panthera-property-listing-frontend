@@ -8,7 +8,7 @@ const DEFAULT_API_BASE_URL =
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.trim() || DEFAULT_API_BASE_URL;
 
-export const AUTH_TOKEN_STORAGE_KEY = 'panthera_admin_session_token';
+export const AUTH_TOKEN_STORAGE_KEY = '__panthera_session_v1';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
