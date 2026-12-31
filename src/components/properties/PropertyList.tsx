@@ -275,7 +275,7 @@ export default function PropertyList({
                   Page {pagination.currentPage} of {pagination.totalPages}
                 </p>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                   <button
                     type="button"
                     disabled={pagination.currentPage <= 1}

@@ -1,5 +1,6 @@
 'use client';
 
+import SearchableSelect from '@/components/common/SearchableSelect';
 import type { PropertySortOption } from '@/types';
 
 interface PropertySortProps {
@@ -7,7 +8,7 @@ interface PropertySortProps {
   onChange: (value: PropertySortOption) => void;
 }
 
-const SORT_OPTIONS: Array<{ value: PropertySortOption; label: string }> = [
+const SORT_OPTIONS = [
   { value: 'newest', label: 'Newest First' },
   { value: 'oldest', label: 'Oldest First' },
   { value: 'price_asc', label: 'Price: Low to High' },
@@ -16,25 +17,15 @@ const SORT_OPTIONS: Array<{ value: PropertySortOption; label: string }> = [
 
 export default function PropertySort({ value, onChange }: PropertySortProps) {
   return (
-    <div className="flex items-center gap-2">
-      <label
-        htmlFor="property-sort-select"
-        className="text-xs font-semibold whitespace-nowrap text-[#4b5e53]"
-      >
-        Sort by
-      </label>
-      <select
+    <div className="w-full sm:w-52">
+      <SearchableSelect
         id="property-sort-select"
+        label="Sort by"
+        options={SORT_OPTIONS}
         value={value}
-        onChange={(e) => onChange(e.target.value as PropertySortOption)}
-        className="rounded-xl border border-[#d4ddd2] bg-white px-3 py-2 text-sm font-medium text-[#112119] transition focus:border-[#14532d] focus:ring-2 focus:ring-[#14532d]/15 focus:outline-none"
-      >
-        {SORT_OPTIONS.map((opt) => (
-          <option key={opt.value} value={opt.value}>
-            {opt.label}
-          </option>
-        ))}
-      </select>
+        onChange={(next) => onChange(next as PropertySortOption)}
+        searchPlaceholder="Search sort..."
+      />
     </div>
   );
 }

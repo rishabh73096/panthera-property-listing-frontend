@@ -1,7 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import axios from 'axios';
+import Button from '@/components/common/Button';
+import { FormInput, FormTextarea } from '@/components/common/FormInput';
+import SearchableSelect from '@/components/common/SearchableSelect';
 import { createEnquiry } from '@/services/enquiryService';
 import { getProperties } from '@/services/propertyService';
 import type { Property } from '@/types';
@@ -67,7 +70,20 @@ export default function EnquiryForm({
   const hasProvidedOptions = availableProperties !== undefined;
 
   const [fetchedOptions, setFetchedOptions] = useState<Property[]>([]);
-  const propertyOptions = availableProperties ?? fetchedOptions;
+  const propertyOptions = useMemo(
+    () => availableProperties ?? fetchedOptions,
+    [availableProperties, fetchedOptions]
+  );
+
+  const searchableOptions = useMemo(
+    () =>
+      propertyOptions.map((item) => ({
+        value: item._id,
+        label: item.title,
+        sublabel: `${item.locality}, ${item.city}`,
+      })),
+    [propertyOptions]
+  );
 
   const [values, setValues] = useState<EnquiryFormValues>({
     selectedPropertyId: propertyId ?? availableProperties?.[0]?._id ?? '',
@@ -206,145 +222,85 @@ export default function EnquiryForm({
       )}
 
       {needsPropertySelector && (
-        <div>
-          <label
-            htmlFor="enquiry-property"
-            className="block text-xs font-semibold text-[#3a3935]"
-          >
-            Select Property *
-          </label>
-          <select
-            id="enquiry-property"
-            value={values.selectedPropertyId}
-            onChange={(e) => updateField('selectedPropertyId', e.target.value)}
-            aria-invalid={Boolean(fieldErrors.selectedPropertyId)}
-            className="mt-1.5 w-full rounded-xl border border-[#dedad0] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] focus:border-[#b56b45] focus:ring-2 focus:ring-[#b56b45]/15 focus:outline-none"
-          >
-            {propertyOptions.length === 0 && (
-              <option value="">No active properties available</option>
-            )}
-            {propertyOptions.map((item) => (
-              <option key={item._id} value={item._id}>
-                {item.title} — {item.locality}, {item.city}
-              </option>
-            ))}
-          </select>
-          {fieldErrors.selectedPropertyId && (
-            <p className="mt-1 text-xs text-rose-700">
-              {fieldErrors.selectedPropertyId}
-            </p>
-          )}
-        </div>
+        <SearchableSelect
+          id="enquiry-property"
+          label="Select Property"
+          required
+          options={searchableOptions}
+          value={values.selectedPropertyId}
+          onChange={(nextId) => updateField('selectedPropertyId', nextId)}
+          placeholder="Choose a property..."
+          searchPlaceholder="Search by property name, city, or locality..."
+          error={fieldErrors.selectedPropertyId}
+        />
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor="enquiry-name"
-            className="block text-xs font-semibold text-[#3a3935]"
-          >
-            Full Name *
-          </label>
-          <input
-            id="enquiry-name"
-            name="name"
-            type="text"
-            autoComplete="name"
-            required
-            value={values.name}
-            onChange={(e) => updateField('name', e.target.value)}
-            aria-invalid={Boolean(fieldErrors.name)}
-            placeholder="Enter your full name"
-            className="mt-1.5 w-full rounded-xl border border-[#dedad0] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] placeholder-[#8a8882] focus:border-[#b56b45] focus:ring-2 focus:ring-[#b56b45]/15 focus:outline-none"
-          />
-          {fieldErrors.name && (
-            <p className="mt-1 text-xs text-rose-700">{fieldErrors.name}</p>
-          )}
-        </div>
-
-        <div>
-          <label
-            htmlFor="enquiry-email"
-            className="block text-xs font-semibold text-[#3a3935]"
-          >
-            Email Address *
-          </label>
-          <input
-            id="enquiry-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            value={values.email}
-            onChange={(e) => updateField('email', e.target.value)}
-            aria-invalid={Boolean(fieldErrors.email)}
-            placeholder="you@example.com"
-            className="mt-1.5 w-full rounded-xl border border-[#dedad0] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] placeholder-[#8a8882] focus:border-[#b56b45] focus:ring-2 focus:ring-[#b56b45]/15 focus:outline-none"
-          />
-          {fieldErrors.email && (
-            <p className="mt-1 text-xs text-rose-700">{fieldErrors.email}</p>
-          )}
-        </div>
-      </div>
-
-      <div>
-        <label
-          htmlFor="enquiry-phone"
-          className="block text-xs font-semibold text-[#3a3935]"
-        >
-          Mobile Number *
-        </label>
-        <input
-          id="enquiry-phone"
-          name="phone"
-          type="tel"
-          autoComplete="tel"
+        <FormInput
+          id="enquiry-name"
+          name="name"
+          label="Full Name"
+          type="text"
+          autoComplete="name"
           required
-          value={values.phone}
-          onChange={(e) => updateField('phone', e.target.value)}
-          aria-invalid={Boolean(fieldErrors.phone)}
-          placeholder="e.g. 9876543210 or +91 9876543210"
-          className="mt-1.5 w-full rounded-xl border border-[#dedad0] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] placeholder-[#8a8882] focus:border-[#b56b45] focus:ring-2 focus:ring-[#b56b45]/15 focus:outline-none"
+          value={values.name}
+          onChange={(e) => updateField('name', e.target.value)}
+          placeholder="Enter your full name"
+          error={fieldErrors.name}
         />
-        {fieldErrors.phone && (
-          <p className="mt-1 text-xs text-rose-700">{fieldErrors.phone}</p>
-        )}
-      </div>
 
-      <div>
-        <label
-          htmlFor="enquiry-message"
-          className="block text-xs font-semibold text-[#3a3935]"
-        >
-          Message *
-        </label>
-        <textarea
-          id="enquiry-message"
-          name="message"
-          rows={4}
+        <FormInput
+          id="enquiry-email"
+          name="email"
+          label="Email Address"
+          type="email"
+          autoComplete="email"
           required
-          value={values.message}
-          onChange={(e) => updateField('message', e.target.value)}
-          aria-invalid={Boolean(fieldErrors.message)}
-          placeholder={
-            propertyTitle
-              ? `I am interested in ${propertyTitle}. Please share more details.`
-              : 'I am interested in this property. Please contact me.'
-          }
-          className="mt-1.5 w-full rounded-xl border border-[#dedad0] bg-white px-3.5 py-2.5 text-sm text-[#1a1a18] placeholder-[#8a8882] focus:border-[#b56b45] focus:ring-2 focus:ring-[#b56b45]/15 focus:outline-none"
+          value={values.email}
+          onChange={(e) => updateField('email', e.target.value)}
+          placeholder="you@example.com"
+          error={fieldErrors.email}
         />
-        {fieldErrors.message && (
-          <p className="mt-1 text-xs text-rose-700">{fieldErrors.message}</p>
-        )}
       </div>
 
-      <button
+      <FormInput
+        id="enquiry-phone"
+        name="phone"
+        label="Mobile Number"
+        type="tel"
+        autoComplete="tel"
+        required
+        value={values.phone}
+        onChange={(e) => updateField('phone', e.target.value)}
+        placeholder="e.g. 9876543210 or +91 9876543210"
+        error={fieldErrors.phone}
+      />
+
+      <FormTextarea
+        id="enquiry-message"
+        name="message"
+        label="Message"
+        rows={4}
+        required
+        value={values.message}
+        onChange={(e) => updateField('message', e.target.value)}
+        placeholder={
+          propertyTitle
+            ? `I am interested in ${propertyTitle}. Please share more details.`
+            : 'I am interested in this property. Please contact me.'
+        }
+        error={fieldErrors.message}
+      />
+
+      <Button
         type="submit"
-        disabled={submitting}
-        className="w-full rounded-md bg-[#b56b45] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#9f5b38] disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
+        variant="primary"
+        size="lg"
+        loading={submitting}
+        className="w-full sm:w-auto"
       >
         {submitting ? 'Submitting Enquiry...' : 'Submit Enquiry'}
-      </button>
+      </Button>
     </form>
   );
 }
