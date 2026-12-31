@@ -61,7 +61,7 @@ export default function HomeShowcase() {
   return (
     <>
       {/* Full-Bleed Architectural Hero Section */}
-      <section className="relative min-h-[640px] w-full overflow-hidden bg-[#2b2a27] text-white lg:min-h-[720px]">
+      <section className="relative min-h-[500px] w-full overflow-hidden bg-[#2b2a27] text-white sm:min-h-[640px] lg:min-h-[720px]">
         <Image
           src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85"
           alt="Modern architectural residence"
@@ -169,7 +169,7 @@ export default function HomeShowcase() {
         {/* Subtle Oversized Background Wordmark */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-20 z-10 flex justify-center overflow-hidden select-none"
+          className="pointer-events-none absolute inset-x-0 top-20 z-10 hidden justify-center overflow-hidden select-none sm:flex"
         >
           <span className="text-[14vw] leading-none font-light tracking-[0.06em] text-white/20 uppercase">
             RESIDENCES
@@ -177,16 +177,19 @@ export default function HomeShowcase() {
         </div>
 
         {/* Hero Foreground Content */}
-        <div className="relative z-20 mx-auto flex min-h-[540px] max-w-7xl flex-col justify-end px-4 pt-36 pb-10 sm:px-6 lg:min-h-[620px] lg:px-8 lg:pb-14">
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <div className="max-w-xl">
-              <h1 className="text-4xl leading-[1.08] font-light tracking-tight text-white sm:text-5xl lg:text-6xl">
+        <div className="relative z-20 mx-auto flex min-h-[430px] max-w-7xl flex-col justify-end px-4 pt-20 pb-8 sm:min-h-[540px] sm:px-6 sm:pt-32 sm:pb-10 lg:min-h-[620px] lg:px-8 lg:pb-14">
+          <div className="animate-fade-up flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-8">
+            <div className="min-w-0 max-w-xl">
+              <p className="mb-2 text-[11px] font-semibold tracking-[0.2em] text-[#e8b498] uppercase sm:hidden">
+                Curated Residences
+              </p>
+              <h1 className="font-display text-4xl leading-[1.02] font-normal tracking-tight text-white sm:text-6xl lg:text-7xl">
                 Where Luxury
                 <br />
                 Finds Its Place
               </h1>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
                 <SplitActionLink
                   href="/properties"
                   label="Discover Properties"
@@ -195,7 +198,7 @@ export default function HomeShowcase() {
 
               <form
                 onSubmit={handleHeroSubmit}
-                className="mt-6 flex max-w-lg flex-col gap-2 rounded-lg border border-white/25 bg-black/40 p-1.5 backdrop-blur-md sm:flex-row"
+                className="mt-4 flex max-w-lg flex-row items-center gap-1.5 rounded-lg border border-white/25 bg-black/45 p-1.5 backdrop-blur-md sm:mt-6 sm:gap-2"
               >
                 <label htmlFor="hero-property-search" className="sr-only">
                   Search by title, city, or locality
@@ -205,12 +208,12 @@ export default function HomeShowcase() {
                   type="text"
                   value={heroInput}
                   onChange={(e) => setHeroInput(e.target.value)}
-                  placeholder="Search Noida, Gurugram, Villa, Sector 150..."
-                  className="flex-1 bg-transparent px-3 py-2 text-xs text-white placeholder-white/70 focus:outline-none sm:text-sm"
+                  placeholder="City, locality, or villa..."
+                  className="min-w-0 flex-1 bg-transparent px-2.5 py-2 text-sm text-white placeholder-white/70 focus:outline-none sm:px-3"
                 />
                 <button
                   type="submit"
-                  className="rounded-md bg-[#b56b45] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9f5b38]"
+                  className="shrink-0 rounded-md bg-[#b56b45] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9f5b38]"
                 >
                   Search
                 </button>
@@ -219,7 +222,7 @@ export default function HomeShowcase() {
 
             <a
               href="#featured"
-              className="flex max-w-xs items-center gap-3.5 rounded-md bg-[#b56b45]/95 p-3 text-white shadow-lg backdrop-blur-xs transition hover:bg-[#a65f3b]"
+              className="hidden w-full items-center gap-3.5 rounded-md bg-[#b56b45]/95 p-3 text-white shadow-lg backdrop-blur-xs transition hover:bg-[#a65f3b] sm:flex sm:max-w-xs"
             >
               <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-sm bg-black/20">
                 <Image
@@ -247,18 +250,18 @@ export default function HomeShowcase() {
       {/* Section 2: Editorial About Story (max-w-7xl) */}
       <section id="about" className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-10 lg:grid-cols-[260px_1fr_180px]">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#eaeae6]">
+          <div className="grid items-stretch gap-8 lg:grid-cols-[320px_1fr_240px] lg:gap-10">
+            <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#eaeae6] lg:aspect-auto lg:h-full">
               <Image
-                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80"
+                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80"
                 alt="Architectural residence exterior"
                 fill
-                sizes="(max-width: 1024px) 100vw, 260px"
-                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 320px"
+                className="object-cover transition duration-700 group-hover:scale-[1.04]"
               />
             </div>
 
-            <div className="max-w-xl">
+            <div className="min-w-0 max-w-xl">
               <SectionHeading
                 title="We Create Places Worth Remembering."
                 description="Panthera curates exceptional residential apartments, villas, independent homes, and plots across India's prime growth corridors—combining transparent pricing with verified details."
@@ -268,32 +271,32 @@ export default function HomeShowcase() {
                 <SplitActionLink href="/properties" label="Explore More" />
               </div>
 
-              <div className="mt-10 grid grid-cols-3 gap-6 border-t border-[#eceae4] pt-7">
+              <div className="mt-10 grid grid-cols-3 gap-3 border-t border-[#eceae4] pt-7 sm:gap-6">
                 <div>
-                  <p className="text-2xl font-light text-[#1a1a18] sm:text-3xl">
+                  <p className="text-xl font-light text-[#1a1a18] sm:text-3xl">
                     100%
                   </p>
-                  <p className="mt-1 text-[11px] leading-tight tracking-wider text-[#6e6d68] uppercase">
+                  <p className="mt-1 text-[10px] leading-tight tracking-wider text-[#6e6d68] uppercase sm:text-[11px]">
                     Verified
                     <br />
                     Listings
                   </p>
                 </div>
                 <div>
-                  <p className="text-2xl font-light text-[#1a1a18] sm:text-3xl">
+                  <p className="text-xl font-light text-[#1a1a18] sm:text-3xl">
                     24/7
                   </p>
-                  <p className="mt-1 text-[11px] leading-tight tracking-wider text-[#6e6d68] uppercase">
+                  <p className="mt-1 text-[10px] leading-tight tracking-wider text-[#6e6d68] uppercase sm:text-[11px]">
                     Advisory
                     <br />
                     Support
                   </p>
                 </div>
                 <div>
-                  <p className="text-2xl font-light text-[#1a1a18] sm:text-3xl">
+                  <p className="text-xl font-light text-[#1a1a18] sm:text-3xl">
                     6+
                   </p>
-                  <p className="mt-1 text-[11px] leading-tight tracking-wider text-[#6e6d68] uppercase">
+                  <p className="mt-1 text-[10px] leading-tight tracking-wider text-[#6e6d68] uppercase sm:text-[11px]">
                     Prime Indian
                     <br />
                     Cities
@@ -303,13 +306,13 @@ export default function HomeShowcase() {
             </div>
 
             <div className="hidden self-end lg:block">
-              <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-[#eaeae6]">
+              <div className="group relative aspect-[11/12] w-full overflow-hidden rounded-lg bg-[#eaeae6]">
                 <Image
-                  src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80"
+                  src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=700&q=80"
                   alt="Modern facade detail"
                   fill
-                  sizes="180px"
-                  className="object-cover grayscale"
+                  sizes="240px"
+                  className="object-cover grayscale transition duration-700 group-hover:scale-[1.04]"
                 />
               </div>
             </div>
@@ -342,29 +345,29 @@ export default function HomeShowcase() {
             <SectionHeading title="Words From Those Who Stayed" />
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-12">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#eaeae6] md:col-span-3 md:aspect-auto md:min-h-[220px]">
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
+            <div className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-[#eaeae6] lg:col-span-3 lg:aspect-auto lg:min-h-[220px]">
               <Image
                 src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80"
                 alt="Architectural detail"
                 fill
-                sizes="(max-width: 768px) 100vw, 25vw"
-                className="object-cover"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-cover transition duration-700 group-hover:scale-[1.04]"
               />
             </div>
 
-            <TestimonialCard {...TESTIMONIALS[0]} className="md:col-span-6" />
-            <TestimonialCard {...TESTIMONIALS[1]} className="md:col-span-3" />
-            <TestimonialCard {...TESTIMONIALS[2]} className="md:col-span-3" />
-            <TestimonialCard {...TESTIMONIALS[3]} className="md:col-span-6" />
+            <TestimonialCard {...TESTIMONIALS[0]} className="lg:col-span-6" />
+            <TestimonialCard {...TESTIMONIALS[1]} className="lg:col-span-3" />
+            <TestimonialCard {...TESTIMONIALS[2]} className="lg:col-span-3" />
+            <TestimonialCard {...TESTIMONIALS[3]} className="lg:col-span-6" />
 
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#eaeae6] md:col-span-3 md:aspect-auto md:min-h-[220px]">
+            <div className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-[#eaeae6] lg:col-span-3 lg:aspect-auto lg:min-h-[220px]">
               <Image
                 src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=700&q=80"
                 alt="Courtyard residence"
                 fill
-                sizes="(max-width: 768px) 100vw, 25vw"
-                className="object-cover"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-cover transition duration-700 group-hover:scale-[1.04]"
               />
             </div>
           </div>
@@ -377,25 +380,25 @@ export default function HomeShowcase() {
       {/* Section 6: Reusable Contact / Enquiry Section (max-w-7xl) */}
       <section
         id="contact-form"
-        className="border-t border-[#ebe9e3] bg-[#faf9f6] py-16 sm:py-20"
+        className="border-t border-[#ebe9e3] bg-[#faf9f6] py-12 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
-            <div>
+          <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-10">
+            <div className="min-w-0">
               <SectionHeading
                 eyebrow="Private Advisory"
                 title="Schedule a Private Viewing or Enquiry"
                 description="Have a question about one of our featured residences or want to arrange a guided site visit? Select a property and send your details to our advisory team."
               />
 
-              <div className="mt-8 space-y-3 rounded-2xl border border-[#e6e2da] bg-white p-6 text-xs text-[#4a4945]">
+              <div className="mt-6 space-y-2.5 rounded-2xl border border-[#e6e2da] bg-white p-4 text-xs text-[#4a4945] sm:mt-8 sm:space-y-3 sm:p-6">
                 <p>
                   <span className="font-semibold text-[#1a1a18]">
                     Advisory Office:
                   </span>{' '}
                   Sector 150, Noida, Uttar Pradesh 201310
                 </p>
-                <p>
+                <p className="break-all sm:break-normal">
                   <span className="font-semibold text-[#1a1a18]">Email:</span>{' '}
                   advisory@pantheraproperties.example
                 </p>
@@ -406,7 +409,7 @@ export default function HomeShowcase() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#e6e2da] bg-white p-6 sm:p-8">
+            <div className="min-w-0 rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-8">
               <EnquiryForm />
             </div>
           </div>

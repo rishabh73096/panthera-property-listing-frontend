@@ -16,11 +16,11 @@ export default function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <h2 className="mt-1 text-3xl leading-tight font-light tracking-tight text-[#1a1a18] sm:text-4xl">
+      <h2 className="font-display mt-1 text-3xl leading-[1.08] font-medium tracking-tight text-[#1a1a18] sm:text-4xl lg:text-[42px]">
         {title}
       </h2>
       {description && (
-        <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#5a5954] sm:text-base">
+        <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[#5a5954] sm:text-sm lg:text-base">
           {description}
         </p>
       )}

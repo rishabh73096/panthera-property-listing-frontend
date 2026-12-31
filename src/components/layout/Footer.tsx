@@ -88,6 +88,15 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      <div
+        aria-hidden="true"
+        className="mx-auto max-w-7xl overflow-hidden px-4 pt-2 pb-4 select-none sm:px-6 lg:px-8"
+      >
+        <p className="font-display text-center text-[18vw] leading-[0.82] font-normal tracking-[0.06em] text-white/10 uppercase sm:text-[14vw]">
+          PRATHAM
+        </p>
+      </div>
     </footer>
   );
 }

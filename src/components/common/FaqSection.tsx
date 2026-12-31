@@ -45,8 +45,8 @@ export default function FaqSection() {
       className="border-t border-[#ebe9e3] bg-white py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.3fr] lg:items-start">
-          <div>
+        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.3fr] lg:items-start lg:gap-10">
+          <div className="min-w-0">
             <SectionHeading
               eyebrow="Frequently Asked Questions"
               title="Clear Answers Before You Decide"
@@ -54,18 +54,18 @@ export default function FaqSection() {
             />
           </div>
 
-          <div className="divide-y divide-[#ebe9e3] rounded-2xl border border-[#e6e2da] bg-[#faf9f6]">
+          <div className="min-w-0 divide-y divide-[#ebe9e3] rounded-2xl border border-[#e6e2da] bg-[#faf9f6]">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div key={item.question} className="px-6 py-4 sm:py-5">
+                <div key={item.question} className="px-4 py-3.5 sm:px-6 sm:py-5">
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 text-left"
                   >
-                    <span className="text-sm font-semibold text-[#1a1a18] sm:text-base">
+                    <span className="text-xs font-semibold text-[#1a1a18] sm:text-sm lg:text-base">
                       {item.question}
                     </span>
                     <span

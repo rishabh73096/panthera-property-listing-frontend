@@ -27,19 +27,19 @@ export default function TermsOfServicePage() {
     <div className="flex min-h-screen flex-col bg-[#faf9f6] text-[#1a1a18]">
       <Header />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-16 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold tracking-widest text-[#b56b45] uppercase">
             Legal &amp; Compliance
           </p>
-          <h1 className="mt-2 text-3xl font-light tracking-tight text-[#1a1a18] sm:text-4xl">
+          <h1 className="mt-2 text-2xl font-light tracking-tight text-[#1a1a18] sm:text-3xl lg:text-4xl">
             Terms of Service
           </h1>
           <p className="mt-2 text-xs text-[#6e6d68]">
             Effective Date: December 31, 2026
           </p>
 
-          <div className="mt-8 space-y-6 rounded-2xl border border-[#e6e2da] bg-white p-6 text-sm leading-relaxed text-[#4a4945] sm:p-8">
+          <div className="mt-6 space-y-5 rounded-2xl border border-[#e6e2da] bg-white p-4 text-xs leading-relaxed text-[#4a4945] sm:mt-8 sm:space-y-6 sm:p-8 sm:text-sm">
             <section>
               <h2 className="text-base font-semibold text-[#1a1a18]">
                 1. Acceptance of Terms
