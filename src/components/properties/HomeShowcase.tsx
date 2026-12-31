@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import FaqSection from '@/components/common/FaqSection';
@@ -46,6 +46,39 @@ const TESTIMONIALS = [
 export default function HomeShowcase() {
   const router = useRouter();
   const [heroInput, setHeroInput] = useState('');
+  const heroBgRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    let rafId = 0;
+    const updateCamera = () => {
+      rafId = 0;
+      const node = heroBgRef.current;
+      if (!node) return;
+      const scrollY = Math.min(window.scrollY, 700);
+      const scale = 1 + scrollY * 0.00014;
+      const translateY = scrollY * 0.18;
+      node.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateCamera);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   const handleHeroSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -61,14 +94,19 @@ export default function HomeShowcase() {
     <>
       {/* Full-Bleed Architectural Hero Section */}
       <section className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#2b2a27] text-white">
-        <Image
-          src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1800&q=85"
-          alt="Modern luxury residential towers in Gurugram and Noida"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center opacity-85"
-        />
+        <div
+          ref={heroBgRef}
+          className="pointer-events-none absolute inset-0 will-change-transform"
+        >
+          <Image
+            src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1800&q=85"
+            alt="Modern luxury residential towers in Gurugram and Noida"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-85"
+          />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/80" />
 
         <Header overlay />

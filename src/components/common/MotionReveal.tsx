@@ -12,10 +12,10 @@ interface MotionRevealProps {
 }
 
 const HIDDEN_TRANSFORM: Record<RevealDirection, string> = {
-  up: 'translate-y-6 opacity-0',
-  left: '-translate-x-6 opacity-0',
-  right: 'translate-x-6 opacity-0',
-  scale: 'scale-[0.97] opacity-0',
+  up: 'translate-y-7 scale-[0.985] opacity-0 blur-[2px]',
+  left: '-translate-x-7 scale-[0.985] opacity-0 blur-[2px]',
+  right: 'translate-x-7 scale-[0.985] opacity-0 blur-[2px]',
+  scale: 'scale-[0.96] opacity-0 blur-[2px]',
 };
 
 export default function MotionReveal({
@@ -48,7 +48,7 @@ export default function MotionReveal({
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
     );
 
     observer.observe(node);
@@ -60,11 +60,11 @@ export default function MotionReveal({
       ref={ref}
       style={{
         transitionDelay: `${delayMs}ms`,
-        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
       }}
-      className={`transition-all duration-700 will-change-transform motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none ${
+      className={`transition-all duration-[1050ms] will-change-transform motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:blur-0 motion-reduce:transition-none ${
         visible
-          ? 'translate-x-0 translate-y-0 scale-100 opacity-100'
+          ? 'translate-x-0 translate-y-0 scale-100 opacity-100 blur-0'
           : HIDDEN_TRANSFORM[direction]
       } ${className}`}
     >
