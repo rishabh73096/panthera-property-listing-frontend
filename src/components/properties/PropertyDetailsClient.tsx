@@ -6,6 +6,7 @@ import Link from 'next/link';
 import axios from 'axios';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
+import EmiCalculator from '@/components/properties/EmiCalculator';
 import EnquiryForm from '@/components/properties/EnquiryForm';
 import { getPropertyById } from '@/services/propertyService';
 import type { Property } from '@/types';
@@ -297,6 +298,8 @@ export default function PropertyDetailsClient({
                     </p>
                   )}
                 </section>
+
+                <EmiCalculator propertyPrice={property.price} />
 
                 {/* Static Neighborhood & Connectivity Advisory */}
                 <section className="rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-8">
