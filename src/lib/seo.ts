@@ -8,10 +8,14 @@ export function getSiteUrl(): string {
   return raw.replace(/\/+$/, '');
 }
 
+const DEFAULT_API_BASE_URL =
+  process.env.NODE_ENV === 'production'
+    ? 'https://panthera-property-listing-backend.onrender.com/api'
+    : 'http://localhost:8000/api';
+
 export function getApiBaseUrl(): string {
   const raw =
-    process.env.NEXT_PUBLIC_API_BASE_URL?.trim() ||
-    'http://localhost:8000/api';
+    process.env.NEXT_PUBLIC_API_BASE_URL?.trim() || DEFAULT_API_BASE_URL;
   return raw.replace(/\/+$/, '');
 }
 
