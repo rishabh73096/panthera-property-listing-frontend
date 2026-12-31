@@ -17,12 +17,11 @@ export default function ContactAdvisorySection({
         <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-10">
           <div className="min-w-0">
             <SectionHeading
-              eyebrow="Private Advisory"
               title="Schedule a Private Viewing or Enquiry"
               description="Have a question about one of our featured residences or want to arrange a guided site visit? Select a property and send your details to our advisory team."
             />
 
-            <div className="mt-6 space-y-2.5 rounded-2xl border border-[#e6e2da] bg-white p-4 text-xs text-[#4a4945] sm:mt-8 sm:space-y-3 sm:p-6">
+            <div className="mt-6 space-y-2.5 rounded-2xl border border-[#e8d5c9] border-l-4 border-l-[#b56b45] bg-white p-4 text-xs text-[#4a4945] sm:mt-8 sm:space-y-3 sm:p-6">
               <p>
                 <span className="font-semibold text-[#1a1a18]">
                   Advisory Office:

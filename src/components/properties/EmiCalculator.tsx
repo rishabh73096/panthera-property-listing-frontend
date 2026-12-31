@@ -51,14 +51,15 @@ export default function EmiCalculator({ propertyPrice }: EmiCalculatorProps) {
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold tracking-widest text-[#b56b45] uppercase">
-            Financing Estimate
-          </p>
-          <h2 className="mt-1 text-base font-medium text-[#1a1a18] sm:text-lg">
+          <h2 className="text-base font-semibold text-[#1a1a18] sm:text-lg">
             Monthly EMI Calculator
           </h2>
+          <p className="mt-0.5 text-xs text-[#6e6d68]">
+            Adjust down payment, interest rate, and tenure to estimate monthly
+            payments.
+          </p>
         </div>
-        <span className="rounded-full border border-[#e8d5c9] bg-[#faf4f0] px-3 py-1 text-xs font-semibold text-[#8c4c2c]">
+        <span className="rounded-full border border-[#d4ddd2] bg-[#eef3ee] px-3 py-1 text-xs font-semibold text-[#14532d]">
           Property Price: {formatCompactINR(propertyPrice)}
         </span>
       </div>
