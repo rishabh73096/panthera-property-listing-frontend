@@ -21,6 +21,7 @@ export default function PropertySort({ value, onChange }: PropertySortProps) {
       <SearchableSelect
         id="property-sort-select"
         label="Sort by"
+        hideLabel
         options={SORT_OPTIONS}
         value={value}
         onChange={(next) => onChange(next as PropertySortOption)}
