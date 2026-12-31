@@ -198,17 +198,19 @@ export default function SearchableSelect({
                   : 'absolute right-0 left-0 z-30 mt-1.5 overflow-hidden rounded-xl border border-[#dedad0] bg-white shadow-lg'
               }
             >
-              <div className="border-b border-[#efece5] bg-[#faf9f6] p-2">
-                <input
-                  type="text"
-                  autoFocus
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={searchPlaceholder}
-                  aria-label={searchPlaceholder}
-                  className="w-full rounded-lg border border-[#dedad0] bg-white px-3 py-1.5 text-xs text-[#1a1a18] placeholder-[#8a8882] focus:border-[#b56b45] focus:outline-none"
-                />
-              </div>
+              {options.length > 5 && (
+                <div className="border-b border-[#efece5] bg-[#faf9f6] p-2">
+                  <input
+                    type="text"
+                    autoFocus
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder={searchPlaceholder}
+                    aria-label={searchPlaceholder}
+                    className="w-full rounded-lg border border-[#dedad0] bg-white px-3 py-1.5 text-xs text-[#1a1a18] placeholder-[#8a8882] focus:border-[#b56b45] focus:outline-none"
+                  />
+                </div>
+              )}
 
               <ul
                 role="listbox"
