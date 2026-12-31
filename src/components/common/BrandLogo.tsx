@@ -105,7 +105,7 @@ export default function BrandLogo({
         <LogoMark className={compact ? 'h-8 w-8' : 'h-9 w-9'} />
         <div className="leading-tight">
           <span
-            className={`block text-sm font-semibold tracking-[0.22em] uppercase ${titleColor}`}
+            className={`font-display block text-lg leading-none font-semibold tracking-[0.16em] uppercase sm:text-xl ${titleColor}`}
           >
             PANTHERA
           </span>

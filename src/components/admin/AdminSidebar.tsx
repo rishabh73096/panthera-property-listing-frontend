@@ -44,7 +44,7 @@ export default function AdminSidebar({
         >
           <LogoMark />
           <div className="leading-tight">
-            <span className="block text-xs font-semibold tracking-[0.16em] text-[#1a1a18] uppercase">
+            <span className="font-display block text-base leading-none font-semibold tracking-[0.16em] text-[#1a1a18] uppercase">
               PANTHERA
             </span>
             <span className="block text-[11px] font-medium text-[#6e6d68]">

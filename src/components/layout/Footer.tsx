@@ -12,7 +12,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2.5">
               <LogoMark className="h-8 w-8" />
-              <span className="text-sm font-semibold tracking-[0.18em] text-white uppercase">
+              <span className="font-display text-xl leading-none font-semibold tracking-[0.16em] text-white uppercase">
                 PANTHERA
               </span>
             </div>

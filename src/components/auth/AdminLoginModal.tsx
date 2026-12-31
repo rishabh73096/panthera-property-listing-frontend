@@ -57,7 +57,7 @@ export default function AdminLoginModal({
         <div className="flex items-center gap-2.5">
           <LogoMark />
           <div>
-            <p className="text-xs font-semibold tracking-[0.16em] text-[#1a1a18] uppercase">
+            <p className="font-display text-base leading-none font-semibold tracking-[0.16em] text-[#1a1a18] uppercase">
               PANTHERA
             </p>
             <p className="text-[11px] text-[#6e6d68]">Admin Console Sign In</p>
