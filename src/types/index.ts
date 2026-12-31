@@ -30,6 +30,7 @@ export type {
   LoginResponse,
   AuthMeResponse,
   LogoutResponse,
+  ChangePasswordPayload,
 } from './auth';
 
 export type {

@@ -7,11 +7,13 @@ import AdminLoginForm from './AdminLoginForm';
 interface AdminLoginModalProps {
   open: boolean;
   onClose: () => void;
+  onSuccess?: () => void;
 }
 
 export default function AdminLoginModal({
   open,
   onClose,
+  onSuccess,
 }: AdminLoginModalProps) {
   useEffect(() => {
     if (!open) return;
@@ -73,7 +75,15 @@ export default function AdminLoginModal({
           Manage property listings, featured inventory, and buyer enquiries.
         </p>
 
-        <AdminLoginForm onSuccess={onClose} />
+        <AdminLoginForm
+          onSuccess={() => {
+            if (onSuccess) {
+              onSuccess();
+            } else {
+              onClose();
+            }
+          }}
+        />
       </div>
     </div>,
     document.body

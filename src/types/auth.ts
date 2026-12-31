@@ -35,3 +35,9 @@ export interface LogoutResponse {
   success: boolean;
   message: string;
 }
+
+export interface ChangePasswordPayload {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}

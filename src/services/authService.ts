@@ -1,6 +1,7 @@
 import api, { AUTH_TOKEN_STORAGE_KEY } from './api';
 import type {
   AuthMeResponse,
+  ChangePasswordPayload,
   LoginCredentials,
   LoginResponse,
   LogoutResponse,
@@ -33,4 +34,14 @@ export async function logout(): Promise<LogoutResponse> {
       window.sessionStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
     }
   }
+}
+
+export async function changePassword(
+  payload: ChangePasswordPayload
+): Promise<LogoutResponse> {
+  const response = await api.patch<LogoutResponse>(
+    '/auth/change-password',
+    payload
+  );
+  return response.data;
 }

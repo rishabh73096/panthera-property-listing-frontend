@@ -3,6 +3,8 @@
 import { useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
+import { isAdminUser } from '@/lib/auth';
+import { getCurrentAdmin } from '@/services/authService';
 
 const AdminLoginModal = dynamic(
   () => import('@/components/auth/AdminLoginModal'),
@@ -35,7 +37,17 @@ export default function BrandLogo({
 
     if (clickCountRef.current >= 3) {
       clickCountRef.current = 0;
-      setLoginOpen(true);
+      void getCurrentAdmin()
+        .then((res) => {
+          if (isAdminUser(res.data.admin)) {
+            router.push('/admin');
+          } else {
+            setLoginOpen(true);
+          }
+        })
+        .catch(() => {
+          setLoginOpen(true);
+        });
       return;
     }
 

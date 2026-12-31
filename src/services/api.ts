@@ -41,16 +41,14 @@ api.interceptors.response.use(
       const requestUrl = error.config?.url ?? '';
       const isAuthCheck =
         requestUrl.includes('/auth/me') || requestUrl.includes('/auth/login');
-      const onAdminPage =
-        window.location.pathname.startsWith('/admin') &&
-        window.location.pathname !== '/admin/login';
+      const onAdminPage = window.location.pathname.startsWith('/admin');
 
       if (!isAuthCheck) {
         window.sessionStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
       }
 
       if (!isAuthCheck && onAdminPage) {
-        window.location.replace('/admin/login');
+        window.location.replace('/');
       }
     }
 
