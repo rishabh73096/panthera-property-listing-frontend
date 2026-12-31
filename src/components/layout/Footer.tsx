@@ -69,7 +69,7 @@ export default function Footer() {
             </h2>
             <ul className="mt-3 space-y-2 text-sm text-[#aba79d]">
               <li>Civil Lines, Nagpur, Maharashtra 440001</li>
-              <li>advisory@pantheraproperties.example</li>
+              <li>advisory.panthera@yopmail.com</li>
               <li>+91 98765 43210 (Mon–Sat, 9:30 AM – 6:30 PM IST)</li>
             </ul>
           </div>

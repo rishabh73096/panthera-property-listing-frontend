@@ -31,7 +31,7 @@ export default function ContactAdvisorySection({
               </p>
               <p className="break-all sm:break-normal">
                 <span className="font-semibold text-[#1a1a18]">Email:</span>{' '}
-                advisory@pantheraproperties.example
+                advisory.panthera@yopmail.com
               </p>
               <p>
                 <span className="font-semibold text-[#1a1a18]">Phone:</span>{' '}

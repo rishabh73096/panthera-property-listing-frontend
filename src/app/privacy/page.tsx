@@ -91,14 +91,14 @@ export default function PrivacyPolicyPage() {
               <p className="mt-2">
                 For privacy-related questions, reach out to{' '}
                 <span className="font-medium text-[#1a1a18]">
-                  advisory@pantheraproperties.example
+                  advisory.panthera@yopmail.com
                 </span>{' '}
                 or visit our{' '}
                 <Link
-                  href="/#contact-form"
+                  href="/contact"
                   className="font-semibold text-[#b56b45] hover:underline"
                 >
-                  contact section
+                  contact page
                 </Link>
                 .
               </p>

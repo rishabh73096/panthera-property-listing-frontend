@@ -91,7 +91,7 @@ export default function TermsOfServicePage() {
               <p className="mt-2">
                 If you have questions about these terms, please contact{' '}
                 <span className="font-medium text-[#1a1a18]">
-                  advisory@pantheraproperties.example
+                  advisory.panthera@yopmail.com
                 </span>{' '}
                 or review our{' '}
                 <Link
