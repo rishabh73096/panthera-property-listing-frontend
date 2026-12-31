@@ -30,7 +30,7 @@ export default function Header({ overlay = false }: HeaderProps) {
 
   const ctaClass = overlay
     ? 'hidden items-center gap-2 rounded-md border border-white/30 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/95 backdrop-blur-xs transition hover:bg-white/20 sm:inline-flex'
-    : 'hidden items-center gap-2 rounded-md bg-[#b56b45] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9f5b38] md:inline-flex';
+    : 'hidden items-center gap-2 rounded-md bg-[#9f5430] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#8a4726] md:inline-flex';
 
   const mobileButtonClass = overlay
     ? 'inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/30 bg-white/10 text-white md:hidden'
@@ -114,7 +114,7 @@ export default function Header({ overlay = false }: HeaderProps) {
             <Link
               href="/properties"
               onClick={() => setMobileMenuOpen(false)}
-              className="mt-1 rounded-md bg-[#b56b45] px-3 py-2 text-center text-sm font-semibold text-white"
+              className="mt-1 rounded-md bg-[#9f5430] px-3 py-2 text-center text-sm font-semibold text-white"
             >
               Browse All
             </Link>

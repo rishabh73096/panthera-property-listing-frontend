@@ -119,7 +119,7 @@ export default function HomeShowcase() {
                 />
                 <button
                   type="submit"
-                  className="shrink-0 rounded-md bg-[#b56b45] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9f5b38]"
+                  className="shrink-0 rounded-md bg-[#9f5430] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#8a4726]"
                 >
                   Search
                 </button>
@@ -128,7 +128,7 @@ export default function HomeShowcase() {
 
             <a
               href="#featured"
-              className="hidden w-full items-center gap-3.5 rounded-md bg-[#b56b45]/95 p-3 text-white shadow-lg backdrop-blur-xs transition hover:bg-[#a65f3b] sm:flex sm:max-w-xs"
+              className="hidden w-full items-center gap-3.5 rounded-md bg-[#9f5430]/95 p-3 text-white shadow-lg backdrop-blur-xs transition hover:bg-[#8a4726] sm:flex sm:max-w-xs"
             >
               <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-sm bg-black/20">
                 <Image

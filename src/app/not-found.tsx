@@ -23,7 +23,7 @@ export default function NotFoundPage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/"
-              className="rounded-lg bg-[#b56b45] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#9f5b38]"
+              className="rounded-lg bg-[#9f5430] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#8a4726]"
             >
               Back to Home
             </Link>

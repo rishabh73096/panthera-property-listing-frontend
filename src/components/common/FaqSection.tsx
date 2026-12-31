@@ -69,7 +69,7 @@ export default function FaqSection() {
               </p>
               <Link
                 href="/contact"
-                className="mt-4 inline-flex items-center rounded-lg bg-[#b56b45] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#9f5b38]"
+                className="mt-4 inline-flex items-center rounded-lg bg-[#9f5430] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#8a4726]"
               >
                 Talk to Advisory &rarr;
               </Link>
