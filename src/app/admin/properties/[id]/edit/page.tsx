@@ -69,8 +69,8 @@ function EditPropertyContent() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-5">
-      <div className="flex items-center justify-between gap-3">
+    <div className="mx-auto w-full max-w-7xl space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold text-[#0f1f17]">
             Edit: {property.title}
@@ -81,7 +81,7 @@ function EditPropertyContent() {
         </div>
         <Link
           href="/admin/properties"
-          className="text-xs font-semibold text-[#14532d] hover:underline"
+          className="text-xs font-semibold text-[#b56b45] hover:underline"
         >
           &larr; Back to Properties
         </Link>

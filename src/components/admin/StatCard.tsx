@@ -6,9 +6,9 @@ interface StatCardProps {
 }
 
 const ACCENT_MAP: Record<NonNullable<StatCardProps['accent']>, string> = {
-  green: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+  green: 'border-[#e8d5c9] bg-[#faf4f0] text-[#8c4c2c]',
   amber: 'border-amber-200 bg-amber-50 text-amber-800',
-  slate: 'border-[#d4ddd2] bg-[#f4f7f3] text-[#3b5043]',
+  slate: 'border-[#dedad0] bg-[#faf9f6] text-[#4a4945]',
   blue: 'border-sky-200 bg-sky-50 text-sky-800',
 };
 
@@ -19,9 +19,9 @@ export default function StatCard({
   accent = 'green',
 }: StatCardProps) {
   return (
-    <div className="rounded-2xl border border-[#dce3db] bg-white p-5">
+    <div className="rounded-2xl border border-[#e6e2da] bg-white p-5">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-semibold tracking-wide text-[#556b5e] uppercase">
+        <p className="text-xs font-semibold tracking-wide text-[#5a5954] uppercase">
           {label}
         </p>
         <span
@@ -30,11 +30,11 @@ export default function StatCard({
           Live
         </span>
       </div>
-      <p className="mt-3 text-3xl font-bold tracking-tight text-[#0f1f17]">
+      <p className="mt-3 text-3xl font-light tracking-tight text-[#1a1a18]">
         {value.toLocaleString('en-IN')}
       </p>
       {helper && (
-        <p className="mt-1.5 text-xs text-[#5e7366]">{helper}</p>
+        <p className="mt-1.5 text-xs text-[#6e6d68]">{helper}</p>
       )}
     </div>
   );

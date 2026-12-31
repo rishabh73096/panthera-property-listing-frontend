@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { AdminUser } from '@/types';
 
@@ -14,6 +15,7 @@ function getPageTitle(pathname: string): string {
   if (pathname === '/admin/properties/new') return 'Add New Property';
   if (pathname.endsWith('/edit')) return 'Edit Property';
   if (pathname === '/admin/enquiries') return 'Enquiry Management';
+  if (pathname === '/admin/profile') return 'Settings & Profile';
   return 'Admin Console';
 }
 
@@ -25,14 +27,14 @@ export default function AdminHeader({
   const pageTitle = getPageTitle(pathname);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#dce3db] bg-white/95 backdrop-blur-xs">
+    <header className="sticky top-0 z-30 border-b border-[#e6e2da] bg-[#faf9f6]/95 backdrop-blur-xs">
       <div className="flex items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Open admin navigation"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#d4ddd2] bg-[#f7f9f6] text-[#13251c] lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#dedad0] bg-white text-[#1a1a18] lg:hidden"
           >
             <svg
               viewBox="0 0 24 24"
@@ -51,26 +53,31 @@ export default function AdminHeader({
           </button>
 
           <div>
-            <h1 className="text-base font-semibold text-[#0f1f17] sm:text-lg">
+            <h1 className="text-base font-medium text-[#1a1a18] sm:text-lg">
               {pageTitle}
             </h1>
-            <p className="hidden text-xs text-[#556b5e] sm:block">
+            <p className="hidden text-xs text-[#6e6d68] sm:block">
               Panthera Property Listing &amp; Enquiry Administration
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <Link
+          href="/admin/profile"
+          className="flex items-center gap-2.5 rounded-xl px-2 py-1 transition hover:bg-[#f2efe8] sm:gap-3"
+        >
           <div className="text-right">
-            <p className="text-xs font-semibold text-[#112119]">
+            <p className="max-w-[110px] truncate text-xs font-semibold text-[#1a1a18] sm:max-w-none">
               {admin?.name || 'Administrator'}
             </p>
-            <p className="text-[11px] text-[#556b5e]">{admin?.email || ''}</p>
+            <p className="hidden text-[11px] text-[#6e6d68] sm:block">
+              {admin?.email || ''}
+            </p>
           </div>
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e7f2ea] text-xs font-bold text-[#14532d] uppercase">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#faf4f0] text-xs font-bold text-[#b56b45] uppercase">
             {admin?.name?.charAt(0) || 'A'}
           </span>
-        </div>
+        </Link>
       </div>
     </header>
   );

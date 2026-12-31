@@ -4,6 +4,10 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
+import { useAdminToast } from '@/components/admin/AdminToast';
+import Button from '@/components/common/Button';
+import { FormInput, FormTextarea } from '@/components/common/FormInput';
+import SearchableSelect from '@/components/common/SearchableSelect';
 import { createProperty, updateProperty } from '@/services/propertyService';
 import type {
   CreatePropertyPayload,
@@ -38,17 +42,23 @@ interface FormValues {
 
 type FieldErrors = Partial<Record<keyof FormValues, string>>;
 
-const STATUS_OPTIONS: PropertyStatus[] = ['Ready', 'Under Construction'];
-const PROPERTY_TYPES: PropertyType[] = [
-  'Apartment',
-  'Villa',
-  'Independent House',
-  'Plot',
+const STATUS_OPTIONS = [
+  { value: 'Ready', label: 'Ready' },
+  { value: 'Under Construction', label: 'Under Construction' },
 ];
-const FURNISHING_OPTIONS: FurnishingType[] = [
-  'Furnished',
-  'Semi-Furnished',
-  'Unfurnished',
+
+const PROPERTY_TYPE_OPTIONS = [
+  { value: 'Apartment', label: 'Apartment' },
+  { value: 'Villa', label: 'Villa' },
+  { value: 'Independent House', label: 'Independent House' },
+  { value: 'Plot', label: 'Plot' },
+];
+
+const FURNISHING_OPTIONS = [
+  { value: '', label: 'Select furnishing' },
+  { value: 'Furnished', label: 'Furnished' },
+  { value: 'Semi-Furnished', label: 'Semi-Furnished' },
+  { value: 'Unfurnished', label: 'Unfurnished' },
 ];
 
 function buildInitialValues(property?: Property): FormValues {
@@ -133,13 +143,13 @@ export default function PropertyForm({
   initialProperty,
 }: PropertyFormProps) {
   const router = useRouter();
+  const { showToast } = useAdminToast();
   const [values, setValues] = useState<FormValues>(() =>
     buildInitialValues(initialProperty)
   );
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
-  const [apiSuccess, setApiSuccess] = useState<string | null>(null);
 
   const updateField = <K extends keyof FormValues>(
     field: K,
@@ -154,7 +164,6 @@ export default function PropertyForm({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setApiError(null);
-    setApiSuccess(null);
 
     const errors = validateForm(values);
     if (Object.keys(errors).length > 0) {
@@ -187,14 +196,14 @@ export default function PropertyForm({
     try {
       if (mode === 'create') {
         await createProperty(basePayload);
-        setApiSuccess('Property created successfully. Redirecting...');
+        showToast('Property created successfully.', 'success');
       } else if (initialProperty) {
         const updatePayload: UpdatePropertyPayload = {
           ...basePayload,
           isActive: values.isActive,
         };
         await updateProperty(initialProperty._id, updatePayload);
-        setApiSuccess('Property updated successfully. Redirecting...');
+        showToast('Property updated successfully.', 'success');
       }
 
       router.push('/admin/properties');
@@ -205,6 +214,7 @@ export default function PropertyForm({
         message = error.response?.data?.message || message;
       }
       setApiError(message);
+      showToast(message, 'error');
     } finally {
       setSubmitting(false);
     }
@@ -214,7 +224,7 @@ export default function PropertyForm({
     <form
       onSubmit={(e) => void handleSubmit(e)}
       noValidate
-      className="space-y-6 rounded-2xl border border-[#dce3db] bg-white p-6 sm:p-8"
+      className="w-full min-w-0 space-y-6 rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-8"
     >
       {apiError && (
         <div
@@ -225,304 +235,184 @@ export default function PropertyForm({
         </div>
       )}
 
-      {apiSuccess && (
-        <div
-          role="status"
-          className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"
-        >
-          {apiSuccess}
-        </div>
-      )}
-
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="sm:col-span-2">
-          <label
-            htmlFor="prop-title"
-            className="block text-xs font-semibold text-[#3b5043]"
-          >
-            Property Title *
-          </label>
-          <input
+          <FormInput
             id="prop-title"
+            label="Property Title"
             type="text"
+            required
             value={values.title}
             onChange={(e) => updateField('title', e.target.value)}
             placeholder="e.g. Emerald Crest 3 BHK Sky Residence"
-            className="mt-1.5 w-full rounded-xl border border-[#d4ddd2] px-3.5 py-2.5 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
+            error={fieldErrors.title}
           />
-          {fieldErrors.title && (
-            <p className="mt-1 text-xs text-rose-700">{fieldErrors.title}</p>
-          )}
         </div>
 
-        <div>
-          <label
-            htmlFor="prop-city"
-            className="block text-xs font-semibold text-[#3b5043]"
-          >
-            City *
-          </label>
-          <input
-            id="prop-city"
-            type="text"
-            value={values.city}
-            onChange={(e) => updateField('city', e.target.value)}
-            placeholder="e.g. Noida"
-            className="mt-1.5 w-full rounded-xl border border-[#d4ddd2] px-3.5 py-2.5 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
-          />
-          {fieldErrors.city && (
-            <p className="mt-1 text-xs text-rose-700">{fieldErrors.city}</p>
-          )}
-        </div>
+        <FormInput
+          id="prop-city"
+          label="City"
+          type="text"
+          required
+          value={values.city}
+          onChange={(e) => updateField('city', e.target.value)}
+          placeholder="e.g. Noida"
+          error={fieldErrors.city}
+        />
 
-        <div>
-          <label
-            htmlFor="prop-locality"
-            className="block text-xs font-semibold text-[#3b5043]"
-          >
-            Locality *
-          </label>
-          <input
-            id="prop-locality"
-            type="text"
-            value={values.locality}
-            onChange={(e) => updateField('locality', e.target.value)}
-            placeholder="e.g. Sector 150"
-            className="mt-1.5 w-full rounded-xl border border-[#d4ddd2] px-3.5 py-2.5 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
-          />
-          {fieldErrors.locality && (
-            <p className="mt-1 text-xs text-rose-700">{fieldErrors.locality}</p>
-          )}
-        </div>
+        <FormInput
+          id="prop-locality"
+          label="Locality"
+          type="text"
+          required
+          value={values.locality}
+          onChange={(e) => updateField('locality', e.target.value)}
+          placeholder="e.g. Sector 150"
+          error={fieldErrors.locality}
+        />
 
-        <div>
-          <label
-            htmlFor="prop-bhk"
-            className="block text-xs font-semibold text-[#3b5043]"
-          >
-            BHK (1–10) *
-          </label>
-          <input
-            id="prop-bhk"
-            type="number"
-            min={1}
-            max={10}
-            value={values.bhk}
-            onChange={(e) => updateField('bhk', e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[#d4ddd2] px-3.5 py-2.5 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
-          />
-          {fieldErrors.bhk && (
-            <p className="mt-1 text-xs text-rose-700">{fieldErrors.bhk}</p>
-          )}
-        </div>
+        <FormInput
+          id="prop-bhk"
+          label="BHK (1–10)"
+          type="number"
+          min={1}
+          max={10}
+          required
+          value={values.bhk}
+          onChange={(e) => updateField('bhk', e.target.value)}
+          error={fieldErrors.bhk}
+        />
 
-        <div>
-          <label
-            htmlFor="prop-price"
-            className="block text-xs font-semibold text-[#3b5043]"
-          >
-            Price (INR) *
-          </label>
-          <input
-            id="prop-price"
-            type="number"
-            min={1}
-            value={values.price}
-            onChange={(e) => updateField('price', e.target.value)}
-            placeholder="e.g. 16500000"
-            className="mt-1.5 w-full rounded-xl border border-[#d4ddd2] px-3.5 py-2.5 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
-          />
-          {fieldErrors.price && (
-            <p className="mt-1 text-xs text-rose-700">{fieldErrors.price}</p>
-          )}
-        </div>
+        <FormInput
+          id="prop-price"
+          label="Price (INR)"
+          type="number"
+          min={1}
+          required
+          value={values.price}
+          onChange={(e) => updateField('price', e.target.value)}
+          placeholder="e.g. 16500000"
+          error={fieldErrors.price}
+        />
 
-        <div>
-          <label
-            htmlFor="prop-area"
-            className="block text-xs font-semibold text-[#3b5043]"
-          >
-            Area (sq. ft.) *
-          </label>
-          <input
-            id="prop-area"
-            type="number"
-            min={1}
-            value={values.area}
-            onChange={(e) => updateField('area', e.target.value)}
-            placeholder="e.g. 1890"
-            className="mt-1.5 w-full rounded-xl border border-[#d4ddd2] px-3.5 py-2.5 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
-          />
-          {fieldErrors.area && (
-            <p className="mt-1 text-xs text-rose-700">{fieldErrors.area}</p>
-          )}
-        </div>
+        <FormInput
+          id="prop-area"
+          label="Area (sq. ft.)"
+          type="number"
+          min={1}
+          required
+          value={values.area}
+          onChange={(e) => updateField('area', e.target.value)}
+          placeholder="e.g. 1890"
+          error={fieldErrors.area}
+        />
 
-        <div>
-          <label
-            htmlFor="prop-status"
-            className="block text-xs font-semibold text-[#3b5043]"
-          >
-            Status *
-          </label>
-          <select
-            id="prop-status"
-            value={values.status}
-            onChange={(e) =>
-              updateField('status', e.target.value as PropertyStatus)
-            }
-            className="mt-1.5 w-full rounded-xl border border-[#d4ddd2] bg-white px-3.5 py-2.5 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
-          >
-            {STATUS_OPTIONS.map((status) => (
-              <option key={status} value={status}>
-                {status}
-              </option>
-            ))}
-          </select>
-        </div>
+        <SearchableSelect
+          id="prop-status"
+          label="Status"
+          required
+          options={STATUS_OPTIONS}
+          value={values.status}
+          onChange={(val) => updateField('status', val as PropertyStatus)}
+          searchPlaceholder="Search status..."
+        />
 
-        <div>
-          <label
-            htmlFor="prop-type"
-            className="block text-xs font-semibold text-[#3b5043]"
-          >
-            Property Type *
-          </label>
-          <select
-            id="prop-type"
-            value={values.propertyType}
-            onChange={(e) =>
-              updateField('propertyType', e.target.value as PropertyType)
-            }
-            className="mt-1.5 w-full rounded-xl border border-[#d4ddd2] bg-white px-3.5 py-2.5 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
-          >
-            {PROPERTY_TYPES.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
-        </div>
+        <SearchableSelect
+          id="prop-type"
+          label="Property Type"
+          required
+          options={PROPERTY_TYPE_OPTIONS}
+          value={values.propertyType}
+          onChange={(val) => updateField('propertyType', val as PropertyType)}
+          searchPlaceholder="Search property type..."
+        />
 
-        <div>
-          <label
-            htmlFor="prop-furnishing"
-            className="block text-xs font-semibold text-[#3b5043]"
-          >
-            Furnishing
-          </label>
-          <select
-            id="prop-furnishing"
-            value={values.furnishing}
-            onChange={(e) =>
-              updateField('furnishing', e.target.value as FurnishingType | '')
-            }
-            className="mt-1.5 w-full rounded-xl border border-[#d4ddd2] bg-white px-3.5 py-2.5 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
-          >
-            <option value="">Select furnishing</option>
-            {FURNISHING_OPTIONS.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </div>
+        <SearchableSelect
+          id="prop-furnishing"
+          label="Furnishing"
+          options={FURNISHING_OPTIONS}
+          value={values.furnishing}
+          onChange={(val) =>
+            updateField('furnishing', val as FurnishingType | '')
+          }
+          searchPlaceholder="Search furnishing..."
+        />
 
         <div className="sm:col-span-2">
-          <label
-            htmlFor="prop-image"
-            className="block text-xs font-semibold text-[#3b5043]"
-          >
-            Image URL *
-          </label>
-          <input
+          <FormInput
             id="prop-image"
+            label="Image URL"
             type="url"
+            required
             value={values.image}
             onChange={(e) => updateField('image', e.target.value)}
             placeholder="https://images.unsplash.com/..."
-            className="mt-1.5 w-full rounded-xl border border-[#d4ddd2] px-3.5 py-2.5 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
+            error={fieldErrors.image}
           />
-          {fieldErrors.image && (
-            <p className="mt-1 text-xs text-rose-700">{fieldErrors.image}</p>
-          )}
         </div>
 
         <div className="sm:col-span-2">
-          <label
-            htmlFor="prop-amenities"
-            className="block text-xs font-semibold text-[#3b5043]"
-          >
-            Amenities (comma-separated)
-          </label>
-          <input
+          <FormInput
             id="prop-amenities"
+            label="Amenities (comma-separated)"
             type="text"
             value={values.amenitiesText}
             onChange={(e) => updateField('amenitiesText', e.target.value)}
             placeholder="Clubhouse, Swimming Pool, 24x7 Security, Covered Parking"
-            className="mt-1.5 w-full rounded-xl border border-[#d4ddd2] px-3.5 py-2.5 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
           />
         </div>
 
         <div className="sm:col-span-2">
-          <label
-            htmlFor="prop-description"
-            className="block text-xs font-semibold text-[#3b5043]"
-          >
-            Description (min 20 characters) *
-          </label>
-          <textarea
+          <FormTextarea
             id="prop-description"
+            label="Description (min 20 characters)"
             rows={4}
+            required
             value={values.description}
             onChange={(e) => updateField('description', e.target.value)}
             placeholder="Describe layout, location advantages, and key highlights..."
-            className="mt-1.5 w-full rounded-xl border border-[#d4ddd2] px-3.5 py-2.5 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
+            error={fieldErrors.description}
           />
-          {fieldErrors.description && (
-            <p className="mt-1 text-xs text-rose-700">
-              {fieldErrors.description}
-            </p>
-          )}
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-4 border-t border-[#ebf0ea] pt-5">
-        <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#e3eae1] bg-[#f8faf7] px-4 py-2.5 text-sm font-medium text-[#1b3a2b]">
+      <div className="flex flex-wrap gap-4 border-t border-[#efece5] pt-5">
+        <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#e6e2da] bg-[#faf9f6] px-4 py-2.5 text-sm font-medium text-[#2f2e2a]">
           <input
             type="checkbox"
             checked={values.isFeatured}
             onChange={(e) => updateField('isFeatured', e.target.checked)}
-            className="h-4 w-4 accent-[#14532d]"
+            className="h-4 w-4 accent-[#b56b45]"
           />
           Mark as Featured Property
         </label>
 
         {mode === 'edit' && (
-          <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#e3eae1] bg-[#f8faf7] px-4 py-2.5 text-sm font-medium text-[#1b3a2b]">
+          <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#e6e2da] bg-[#faf9f6] px-4 py-2.5 text-sm font-medium text-[#2f2e2a]">
             <input
               type="checkbox"
               checked={values.isActive}
               onChange={(e) => updateField('isActive', e.target.checked)}
-              className="h-4 w-4 accent-[#14532d]"
+              className="h-4 w-4 accent-[#b56b45]"
             />
             Active Listing (visible publicly)
           </label>
         )}
       </div>
 
-      <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#ebf0ea] pt-5">
+      <div className="flex flex-col-reverse gap-3 border-t border-[#efece5] pt-5 sm:flex-row sm:items-center sm:justify-end">
         <Link
           href="/admin/properties"
-          className="rounded-xl border border-[#d4ddd2] bg-white px-4 py-2.5 text-sm font-semibold text-[#33483b] transition hover:bg-[#f5f7f3]"
+          className="w-full rounded-md border border-[#dedad0] bg-white px-4 py-2.5 text-center text-sm font-semibold text-[#4a4945] transition hover:bg-[#faf9f6] sm:w-auto"
         >
           Cancel
         </Link>
-        <button
+        <Button
           type="submit"
-          disabled={submitting}
-          className="rounded-xl bg-[#14532d] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#166534] disabled:cursor-not-allowed disabled:opacity-55"
+          variant="primary"
+          size="lg"
+          loading={submitting}
+          className="w-full sm:w-auto"
         >
           {submitting
             ? mode === 'create'
@@ -531,7 +421,7 @@ export default function PropertyForm({
             : mode === 'create'
               ? 'Create Property'
               : 'Save Changes'}
-        </button>
+        </Button>
       </div>
     </form>
   );

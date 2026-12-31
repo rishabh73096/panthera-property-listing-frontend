@@ -7,8 +7,12 @@ import axios from 'axios';
 import AdminEmptyState from '@/components/admin/AdminEmptyState';
 import AdminLoading from '@/components/admin/AdminLoading';
 import AdminTable from '@/components/admin/AdminTable';
+import { useAdminToast } from '@/components/admin/AdminToast';
 import ConfirmDialog from '@/components/admin/ConfirmDialog';
 import StatusBadge from '@/components/admin/StatusBadge';
+import Button from '@/components/common/Button';
+import { FormInput } from '@/components/common/FormInput';
+import SearchableSelect from '@/components/common/SearchableSelect';
 import { deleteProperty, getProperties } from '@/services/propertyService';
 import type {
   PaginationMeta,
@@ -19,16 +23,32 @@ import type {
 } from '@/types';
 import { formatINR } from '@/utils/formatters';
 
-const CITIES = [
-  'Noida',
-  'Greater Noida',
-  'Delhi',
-  'Gurugram',
-  'Ghaziabad',
-  'Bengaluru',
+const CITY_OPTIONS = [
+  { value: '', label: 'All Cities' },
+  { value: 'Noida', label: 'Noida' },
+  { value: 'Greater Noida', label: 'Greater Noida' },
+  { value: 'Delhi', label: 'Delhi' },
+  { value: 'Gurugram', label: 'Gurugram' },
+  { value: 'Ghaziabad', label: 'Ghaziabad' },
+  { value: 'Bengaluru', label: 'Bengaluru' },
+];
+
+const STATUS_OPTIONS = [
+  { value: '', label: 'All Statuses' },
+  { value: 'Ready', label: 'Ready' },
+  { value: 'Under Construction', label: 'Under Construction' },
+];
+
+const TYPE_OPTIONS = [
+  { value: '', label: 'All Property Types' },
+  { value: 'Apartment', label: 'Apartment' },
+  { value: 'Villa', label: 'Villa' },
+  { value: 'Independent House', label: 'Independent House' },
+  { value: 'Plot', label: 'Plot' },
 ];
 
 export default function AdminPropertiesPage() {
+  const { showToast } = useAdminToast();
   const [filters, setFilters] = useState<PropertyFilters>({
     page: 1,
     limit: 10,
@@ -41,7 +61,6 @@ export default function AdminPropertiesPage() {
   const [pagination, setPagination] = useState<PaginationMeta | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [feedback, setFeedback] = useState<string | null>(null);
 
   const [deleteTarget, setDeleteTarget] = useState<Property | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -91,7 +110,6 @@ export default function AdminPropertiesPage() {
 
   const updateFilter = (patch: Partial<PropertyFilters>) => {
     setLoading(true);
-    setFeedback(null);
     setFilters((prev) => ({
       ...prev,
       ...patch,
@@ -103,10 +121,9 @@ export default function AdminPropertiesPage() {
     if (!deleteTarget) return;
 
     setDeleting(true);
-    setFeedback(null);
     try {
       await deleteProperty(deleteTarget._id);
-      setFeedback(`"${deleteTarget.title}" was deleted.`);
+      showToast(`"${deleteTarget.title}" was deleted.`, 'success');
       setDeleteTarget(null);
       setLoading(true);
       fetchList(filters);
@@ -115,7 +132,7 @@ export default function AdminPropertiesPage() {
       if (axios.isAxiosError<{ message?: string }>(error)) {
         message = error.response?.data?.message || message;
       }
-      setErrorMessage(message);
+      showToast(message, 'error');
       setDeleteTarget(null);
     } finally {
       setDeleting(false);
@@ -126,10 +143,10 @@ export default function AdminPropertiesPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-[#0f1f17]">
+          <h2 className="text-lg font-medium text-[#1a1a18]">
             All Properties
           </h2>
-          <p className="text-xs text-[#556b5e]">
+          <p className="text-xs text-[#6e6d68]">
             {pagination
               ? `${pagination.totalRecords} active properties`
               : 'Manage listings, pricing, and featured status'}
@@ -138,80 +155,54 @@ export default function AdminPropertiesPage() {
 
         <Link
           href="/admin/properties/new"
-          className="rounded-xl bg-[#14532d] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#166534]"
+          className="rounded-md bg-[#b56b45] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#9f5b38]"
         >
           + Add Property
         </Link>
       </div>
 
       {/* Filters Toolbar */}
-      <div className="grid gap-3 rounded-2xl border border-[#dce3db] bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
-        <input
+      <div className="grid gap-3 rounded-2xl border border-[#e6e2da] bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+        <FormInput
+          id="admin-prop-search"
+          label="Search"
           type="text"
           value={searchInput}
           onChange={(e) => handleSearchChange(e.target.value)}
-          placeholder="Search title, city, locality..."
-          aria-label="Search properties"
-          className="rounded-xl border border-[#d4ddd2] px-3 py-2 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
+          placeholder="Title, city, locality..."
         />
 
-        <select
-          aria-label="Filter by city"
+        <SearchableSelect
+          id="admin-filter-city"
+          label="City"
+          options={CITY_OPTIONS}
           value={filters.city ?? ''}
-          onChange={(e) =>
-            updateFilter({ city: e.target.value || undefined })
-          }
-          className="rounded-xl border border-[#d4ddd2] bg-white px-3 py-2 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
-        >
-          <option value="">All Cities</option>
-          {CITIES.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </select>
+          onChange={(val) => updateFilter({ city: val || undefined })}
+          searchPlaceholder="Filter city..."
+        />
 
-        <select
-          aria-label="Filter by status"
+        <SearchableSelect
+          id="admin-filter-status"
+          label="Status"
+          options={STATUS_OPTIONS}
           value={filters.status ?? ''}
-          onChange={(e) =>
-            updateFilter({
-              status: (e.target.value as PropertyStatus) || undefined,
-            })
+          onChange={(val) =>
+            updateFilter({ status: (val as PropertyStatus) || undefined })
           }
-          className="rounded-xl border border-[#d4ddd2] bg-white px-3 py-2 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
-        >
-          <option value="">All Statuses</option>
-          <option value="Ready">Ready</option>
-          <option value="Under Construction">Under Construction</option>
-        </select>
+          searchPlaceholder="Filter status..."
+        />
 
-        <select
-          aria-label="Filter by property type"
+        <SearchableSelect
+          id="admin-filter-type"
+          label="Property Type"
+          options={TYPE_OPTIONS}
           value={filters.propertyType ?? ''}
-          onChange={(e) =>
-            updateFilter({
-              propertyType: (e.target.value as PropertyType) || undefined,
-            })
+          onChange={(val) =>
+            updateFilter({ propertyType: (val as PropertyType) || undefined })
           }
-          className="rounded-xl border border-[#d4ddd2] bg-white px-3 py-2 text-sm text-[#112119] focus:border-[#14532d] focus:outline-none"
-        >
-          <option value="">All Property Types</option>
-          <option value="Apartment">Apartment</option>
-          <option value="Villa">Villa</option>
-          <option value="Independent House">Independent House</option>
-          <option value="Plot">Plot</option>
-        </select>
+          searchPlaceholder="Filter type..."
+        />
       </div>
-
-      {feedback && (
-        <div
-          role="status"
-          className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"
-        >
-          {feedback}
-        </div>
-      )}
 
       {loading && <AdminLoading rows={5} label="Loading properties..." />}
 
@@ -221,16 +212,17 @@ export default function AdminPropertiesPage() {
           className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center"
         >
           <p className="text-sm text-rose-800">{errorMessage}</p>
-          <button
-            type="button"
+          <Button
+            variant="danger"
+            size="sm"
             onClick={() => {
               setLoading(true);
               fetchList(filters);
             }}
-            className="mt-3 rounded-xl bg-rose-900 px-4 py-2 text-xs font-semibold text-white"
+            className="mt-3"
           >
             Retry
-          </button>
+          </Button>
         </div>
       )}
 
@@ -256,10 +248,10 @@ export default function AdminPropertiesPage() {
             ]}
           >
             {properties.map((prop) => (
-              <tr key={prop._id} className="hover:bg-[#fafcf9]">
+              <tr key={prop._id} className="hover:bg-[#faf9f6]">
                 <td className="px-4 py-3.5">
                   <div className="flex items-center gap-3">
-                    <div className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-[#e9efe8]">
+                    <div className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-[#eae7df]">
                       {prop.image ? (
                         <Image
                           src={prop.image}
@@ -271,26 +263,26 @@ export default function AdminPropertiesPage() {
                       ) : null}
                     </div>
                     <div className="min-w-0">
-                      <p className="max-w-[220px] truncate font-semibold text-[#112119]">
+                      <p className="max-w-[220px] truncate font-semibold text-[#1a1a18]">
                         {prop.title}
                       </p>
-                      <p className="text-xs text-[#556b5e]">
+                      <p className="text-xs text-[#6e6d68]">
                         {prop.propertyType}
                       </p>
                     </div>
                   </div>
                 </td>
 
-                <td className="px-4 py-3.5 text-xs text-[#3b5043]">
-                  <p className="font-medium text-[#112119]">{prop.city}</p>
+                <td className="px-4 py-3.5 text-xs text-[#4a4945]">
+                  <p className="font-medium text-[#1a1a18]">{prop.city}</p>
                   <p>{prop.locality}</p>
                 </td>
 
                 <td className="px-4 py-3.5 text-xs">
-                  <p className="font-semibold text-[#0f1f17]">
+                  <p className="font-semibold text-[#1a1a18]">
                     {formatINR(prop.price)}
                   </p>
-                  <p className="text-[#556b5e]">{prop.bhk} BHK</p>
+                  <p className="text-[#6e6d68]">{prop.bhk} BHK</p>
                 </td>
 
                 <td className="px-4 py-3.5">
@@ -310,17 +302,17 @@ export default function AdminPropertiesPage() {
                   <div className="flex items-center gap-2">
                     <Link
                       href={`/admin/properties/${prop._id}/edit`}
-                      className="rounded-lg border border-[#cfd9ce] bg-[#f7f9f6] px-3 py-1.5 text-xs font-semibold text-[#14532d] hover:border-[#14532d]"
+                      className="rounded-md border border-[#dedad0] bg-[#faf9f6] px-3 py-1.5 text-xs font-semibold text-[#b56b45] hover:border-[#b56b45]"
                     >
                       Edit
                     </Link>
-                    <button
-                      type="button"
+                    <Button
+                      variant="danger"
+                      size="sm"
                       onClick={() => setDeleteTarget(prop)}
-                      className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-100"
                     >
                       Delete
-                    </button>
+                    </Button>
                   </div>
                 </td>
               </tr>
@@ -328,31 +320,31 @@ export default function AdminPropertiesPage() {
           </AdminTable>
 
           {pagination && pagination.totalPages > 1 && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#dce3db] bg-white px-5 py-3">
-              <p className="text-xs text-[#556b5e]">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e6e2da] bg-white px-5 py-3">
+              <p className="text-xs text-[#6e6d68]">
                 Page {pagination.currentPage} of {pagination.totalPages}
               </p>
               <div className="flex gap-2">
-                <button
-                  type="button"
+                <Button
+                  variant="secondary"
+                  size="sm"
                   disabled={pagination.currentPage <= 1}
                   onClick={() =>
                     updateFilter({ page: pagination.currentPage - 1 })
                   }
-                  className="rounded-lg border border-[#d4ddd2] px-3 py-1.5 text-xs font-semibold text-[#1b3a2b] disabled:opacity-45"
                 >
                   Previous
-                </button>
-                <button
-                  type="button"
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
                   disabled={pagination.currentPage >= pagination.totalPages}
                   onClick={() =>
                     updateFilter({ page: pagination.currentPage + 1 })
                   }
-                  className="rounded-lg border border-[#d4ddd2] px-3 py-1.5 text-xs font-semibold text-[#1b3a2b] disabled:opacity-45"
                 >
                   Next
-                </button>
+                </Button>
               </div>
             </div>
           )}
@@ -363,7 +355,9 @@ export default function AdminPropertiesPage() {
         open={Boolean(deleteTarget)}
         title="Delete Property Listing"
         description={`Are you sure you want to delete "${deleteTarget?.title ?? ''}"? This will remove it from public listings while preserving enquiry history.`}
-        confirmLabel="Delete Property"
+        confirmLabel="Yes, Delete"
+        cancelLabel="No, Keep"
+        variant="danger"
         loading={deleting}
         onConfirm={() => void handleConfirmDelete()}
         onCancel={() => setDeleteTarget(null)}
