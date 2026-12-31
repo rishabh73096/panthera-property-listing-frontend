@@ -143,16 +143,11 @@ export default function AdminPropertiesPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-lg font-medium text-[#1a1a18]">
-            All Properties
-          </h2>
-          <p className="text-xs text-[#6e6d68]">
-            {pagination
-              ? `${pagination.totalRecords} active properties`
-              : 'Manage listings, pricing, and featured status'}
-          </p>
-        </div>
+        <span className="rounded-full border border-[#e6e2da] bg-white px-3.5 py-1.5 text-xs font-medium text-[#5a5954]">
+          {pagination
+            ? `${pagination.totalRecords} active properties`
+            : 'Loading inventory...'}
+        </span>
 
         <Link
           href="/admin/properties/new"

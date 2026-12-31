@@ -163,17 +163,6 @@ export default function AdminEnquiriesPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-lg font-medium text-[#1a1a18]">
-          Enquiry Management
-        </h2>
-        <p className="text-xs text-[#6e6d68]">
-          {pagination
-            ? `${pagination.totalRecords} total enquiries`
-            : 'Track, reply, update, and resolve property enquiries'}
-        </p>
-      </div>
-
       {/* Filters Toolbar */}
       <div className="flex flex-col gap-4 rounded-2xl border border-[#e6e2da] bg-white p-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex-1">

@@ -9,14 +9,47 @@ interface AdminHeaderProps {
   onOpenMobileMenu: () => void;
 }
 
-function getPageTitle(pathname: string): string {
-  if (pathname === '/admin') return 'Dashboard Overview';
-  if (pathname === '/admin/properties') return 'Property Management';
-  if (pathname === '/admin/properties/new') return 'Add New Property';
-  if (pathname.endsWith('/edit')) return 'Edit Property';
-  if (pathname === '/admin/enquiries') return 'Enquiry Management';
-  if (pathname === '/admin/profile') return 'Settings & Profile';
-  return 'Admin Console';
+function getPageMeta(pathname: string): { title: string; subtitle: string } {
+  if (pathname === '/admin') {
+    return {
+      title: 'Dashboard Overview',
+      subtitle: 'Live inventory metrics, enquiry pipeline, and recent activity',
+    };
+  }
+  if (pathname === '/admin/properties') {
+    return {
+      title: 'Property Management',
+      subtitle: 'Manage listings, pricing, and featured placements',
+    };
+  }
+  if (pathname === '/admin/properties/new') {
+    return {
+      title: 'Add New Property',
+      subtitle: 'Fill in property details below to publish a listing',
+    };
+  }
+  if (pathname.endsWith('/edit')) {
+    return {
+      title: 'Edit Property',
+      subtitle: 'Update property specifications, pricing, or visibility',
+    };
+  }
+  if (pathname === '/admin/enquiries') {
+    return {
+      title: 'Enquiry Management',
+      subtitle: 'Track, reply, update, and resolve buyer enquiries',
+    };
+  }
+  if (pathname === '/admin/profile') {
+    return {
+      title: 'Settings & Profile',
+      subtitle: 'Manage your administrator profile and account password',
+    };
+  }
+  return {
+    title: 'Admin Console',
+    subtitle: 'Panthera Property Listing & Enquiry Administration',
+  };
 }
 
 export default function AdminHeader({
@@ -24,7 +57,7 @@ export default function AdminHeader({
   onOpenMobileMenu,
 }: AdminHeaderProps) {
   const pathname = usePathname();
-  const pageTitle = getPageTitle(pathname);
+  const pageMeta = getPageMeta(pathname);
 
   return (
     <header className="sticky top-0 z-30 border-b border-[#e6e2da] bg-[#faf9f6]/95 backdrop-blur-xs">
@@ -54,10 +87,10 @@ export default function AdminHeader({
 
           <div>
             <h1 className="text-base font-medium text-[#1a1a18] sm:text-lg">
-              {pageTitle}
+              {pageMeta.title}
             </h1>
             <p className="hidden text-xs text-[#6e6d68] sm:block">
-              Panthera Property Listing &amp; Enquiry Administration
+              {pageMeta.subtitle}
             </p>
           </div>
         </div>
