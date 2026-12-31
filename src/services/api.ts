@@ -8,6 +8,8 @@ const DEFAULT_API_BASE_URL =
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.trim() || DEFAULT_API_BASE_URL;
 
+export const AUTH_TOKEN_STORAGE_KEY = 'panthera_admin_session_token';
+
 const api = axios.create({
   baseURL: API_BASE_URL,
   timeout: 15000,
@@ -16,6 +18,16 @@ const api = axios.create({
     'Content-Type': 'application/json',
     Accept: 'application/json',
   },
+});
+
+api.interceptors.request.use((config) => {
+  if (typeof window !== 'undefined') {
+    const token = window.sessionStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
+    if (token && !config.headers.Authorization) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+  }
+  return config;
 });
 
 api.interceptors.response.use(
@@ -32,6 +44,10 @@ api.interceptors.response.use(
       const onAdminPage =
         window.location.pathname.startsWith('/admin') &&
         window.location.pathname !== '/admin/login';
+
+      if (!isAuthCheck) {
+        window.sessionStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
+      }
 
       if (!isAuthCheck && onAdminPage) {
         window.location.replace('/admin/login');
