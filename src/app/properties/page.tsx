@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 interface PropertiesListingPageProps {
-  searchParams: Promise<{ search?: string }>;
+  searchParams: Promise<{ search?: string; city?: string }>;
 }
 
 async function PropertiesListLoader({
@@ -33,8 +33,9 @@ async function PropertiesListLoader({
   const resolved = await searchParams;
   const initialSearch =
     typeof resolved.search === 'string' ? resolved.search : '';
+  const initialCity = typeof resolved.city === 'string' ? resolved.city : '';
 
-  return <PropertyList heroSearch={initialSearch} />;
+  return <PropertyList heroSearch={initialSearch} initialCity={initialCity} />;
 }
 
 export default function PropertiesListingPage({
@@ -46,10 +47,7 @@ export default function PropertiesListingPage({
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <div className="mb-8 max-w-2xl">
-          <p className="text-xs font-semibold tracking-widest text-[#b56b45] uppercase">
-            Property Directory
-          </p>
-          <h1 className="mt-2 text-3xl font-light tracking-tight text-[#1a1a18] sm:text-4xl">
+          <h1 className="text-3xl font-light tracking-tight text-[#1a1a18] sm:text-4xl">
             Browse Verified Properties
           </h1>
           <p className="mt-2.5 text-sm leading-relaxed text-[#5a5954] sm:text-base">

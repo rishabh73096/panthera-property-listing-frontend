@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import axios from 'axios';
 import { getProperties } from '@/services/propertyService';
 import type {
@@ -16,6 +17,7 @@ import PropertySort from './PropertySort';
 
 interface PropertyListProps {
   heroSearch?: string;
+  initialCity?: string;
   onSearchReset?: () => void;
   onPropertiesLoaded?: (items: Property[]) => void;
 }
@@ -28,12 +30,16 @@ const DEFAULT_FILTERS: PropertyFiltersType = {
 
 export default function PropertyList({
   heroSearch = '',
+  initialCity = '',
   onSearchReset,
   onPropertiesLoaded,
 }: PropertyListProps) {
+  const router = useRouter();
+  const pathname = usePathname();
   const [filters, setFilters] = useState<PropertyFiltersType>(() => ({
     ...DEFAULT_FILTERS,
     search: heroSearch.trim() || undefined,
+    city: initialCity.trim() || undefined,
   }));
   const [resetVersion, setResetVersion] = useState(0);
   const [properties, setProperties] = useState<Property[]>([]);
@@ -42,13 +48,7 @@ export default function PropertyList({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const requestSeqRef = useRef(0);
 
-  const effectiveFilters = useMemo<PropertyFiltersType>(() => {
-    const search =
-      filters.search !== undefined
-        ? filters.search
-        : heroSearch.trim() || undefined;
-    return { ...filters, search };
-  }, [filters, heroSearch]);
+  const effectiveFilters = useMemo<PropertyFiltersType>(() => filters, [filters]);
 
   const runFetch = useCallback((queryFilters: PropertyFiltersType) => {
     const seq = ++requestSeqRef.current;
@@ -96,15 +96,22 @@ export default function PropertyList({
     []
   );
 
-  const handleSearchChange = useCallback((searchValue: string) => {
-    setLoading(true);
-    setErrorMessage(null);
-    setFilters((prev) => ({
-      ...prev,
-      search: searchValue.trim() || undefined,
-      page: 1,
-    }));
-  }, []);
+  const handleSearchChange = useCallback(
+    (searchValue: string) => {
+      const normalized = searchValue.trim() || undefined;
+      if (!normalized && heroSearch.trim()) {
+        router.replace(pathname, { scroll: false });
+      }
+      setLoading(true);
+      setErrorMessage(null);
+      setFilters((prev) => ({
+        ...prev,
+        search: normalized,
+        page: 1,
+      }));
+    },
+    [heroSearch, pathname, router]
+  );
 
   const handleSortChange = useCallback((sort: PropertySortOption) => {
     setLoading(true);
@@ -124,9 +131,12 @@ export default function PropertyList({
     setLoading(true);
     setErrorMessage(null);
     onSearchReset?.();
+    if (heroSearch.trim() || initialCity.trim()) {
+      router.replace(pathname, { scroll: false });
+    }
     setFilters(DEFAULT_FILTERS);
     setResetVersion((v) => v + 1);
-  }, [onSearchReset]);
+  }, [heroSearch, initialCity, onSearchReset, pathname, router]);
 
   const handleRetry = useCallback(() => {
     setLoading(true);
@@ -164,7 +174,7 @@ export default function PropertyList({
         <div className="flex flex-col gap-3 rounded-2xl border border-[#dce3db] bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex-1">
             <PropertySearch
-              key={`search-${resetVersion}-${heroSearch}`}
+              key={`search-${resetVersion}`}
               initialValue={effectiveFilters.search ?? ''}
               onChange={handleSearchChange}
             />
