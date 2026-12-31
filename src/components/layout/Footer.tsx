@@ -92,7 +92,7 @@ export default function Footer() {
         aria-hidden="true"
         className="mx-auto max-w-7xl overflow-hidden px-4 pt-2 pb-4 select-none"
       >
-        <p className="font-display text-center text-[15.5vw] leading-[0.82] font-normal tracking-[0.06em] text-white/10 uppercase sm:text-[12.5vw]">
+        <p className="font-display w-full text-center text-[15.5vw] leading-[0.82] font-normal tracking-[0.04em] text-white/10 uppercase sm:text-[16vw] xl:text-[232px]">
           PANTHERA
         </p>
       </div>
