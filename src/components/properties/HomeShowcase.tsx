@@ -75,9 +75,9 @@ export default function HomeShowcase() {
         {/* Subtle Oversized Background Wordmark */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-20 z-10 hidden justify-center overflow-hidden select-none sm:flex"
+          className="pointer-events-none absolute inset-x-0 top-20 z-10 mx-auto hidden max-w-7xl justify-center overflow-hidden px-4 select-none sm:flex"
         >
-          <span className="text-[14vw] leading-none font-light tracking-[0.06em] text-white/20 uppercase">
+          <span className="text-center text-[11.5vw] leading-none font-light tracking-[0.06em] text-white/20 uppercase xl:text-[152px]">
             RESIDENCES
           </span>
         </div>
