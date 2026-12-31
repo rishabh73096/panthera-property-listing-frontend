@@ -122,7 +122,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Key Benchmarks */}
+
         <section className="border-y border-[#e6e2da] bg-[#faf9f6] py-10 sm:py-12">
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 lg:grid-cols-4">
             <div>
