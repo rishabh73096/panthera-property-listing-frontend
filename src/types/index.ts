@@ -23,6 +23,21 @@ export type {
   SingleEnquiryResponse,
 } from './enquiry';
 
+export type {
+  AdminRole,
+  AdminUser,
+  LoginCredentials,
+  LoginResponse,
+  AuthMeResponse,
+  LogoutResponse,
+} from './auth';
+
+export type {
+  DashboardCounts,
+  AdminDashboardSummary,
+  AdminDashboardSummaryResponse,
+} from './admin';
+
 export interface ApiHealthResponse {
   success: boolean;
   status: 'ok' | 'degraded';
