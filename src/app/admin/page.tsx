@@ -7,6 +7,7 @@ import AdminEmptyState from '@/components/admin/AdminEmptyState';
 import AdminLoading from '@/components/admin/AdminLoading';
 import StatCard from '@/components/admin/StatCard';
 import StatusBadge from '@/components/admin/StatusBadge';
+import DashboardCharts from '@/components/admin/DashboardCharts';
 import { getAdminSummary } from '@/services/adminService';
 import type { AdminDashboardSummary } from '@/types';
 import { formatINR } from '@/utils/formatters';
@@ -139,27 +140,29 @@ export default function AdminDashboardPage() {
         />
       </section>
 
+      <DashboardCharts counts={counts} />
+
       <div className="grid gap-6 xl:grid-cols-2">
         {/* Recently Added Properties */}
-        <section className="rounded-2xl border border-[#dce3db] bg-white p-5">
+        <section className="rounded-2xl border border-[#e6e2da] bg-white p-5">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#0f1f17]">
+            <h2 className="text-sm font-semibold text-[#1a1a18]">
               Recently Added Properties
             </h2>
             <Link
               href="/admin/properties"
-              className="text-xs font-semibold text-[#14532d] hover:underline"
+              className="text-xs font-semibold text-[#b56b45] hover:underline"
             >
               Manage all &rarr;
             </Link>
           </div>
 
           {recentProperties.length === 0 ? (
-            <p className="py-6 text-center text-sm text-[#556b5e]">
+            <p className="py-6 text-center text-sm text-[#6e6d68]">
               No active properties found.
             </p>
           ) : (
-            <ul className="divide-y divide-[#eef2ed]">
+            <ul className="divide-y divide-[#efece5]">
               {recentProperties.map((prop) => (
                 <li
                   key={prop._id}
@@ -168,11 +171,11 @@ export default function AdminDashboardPage() {
                   <div className="min-w-0">
                     <Link
                       href={`/admin/properties/${prop._id}/edit`}
-                      className="block truncate text-sm font-semibold text-[#13251c] hover:text-[#14532d]"
+                      className="block truncate text-sm font-semibold text-[#1a1a18] hover:text-[#b56b45]"
                     >
                       {prop.title}
                     </Link>
-                    <p className="text-xs text-[#556b5e]">
+                    <p className="text-xs text-[#6e6d68]">
                       {prop.locality}, {prop.city} &bull; {prop.bhk} BHK &bull;{' '}
                       {formatINR(prop.price)}
                     </p>
@@ -188,14 +191,14 @@ export default function AdminDashboardPage() {
         </section>
 
         {/* Recent Enquiries */}
-        <section className="rounded-2xl border border-[#dce3db] bg-white p-5">
+        <section className="rounded-2xl border border-[#e6e2da] bg-white p-5">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#0f1f17]">
+            <h2 className="text-sm font-semibold text-[#1a1a18]">
               Recent Enquiries
             </h2>
             <Link
               href="/admin/enquiries"
-              className="text-xs font-semibold text-[#14532d] hover:underline"
+              className="text-xs font-semibold text-[#b56b45] hover:underline"
             >
               View all &rarr;
             </Link>
