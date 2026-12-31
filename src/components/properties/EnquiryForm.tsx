@@ -197,20 +197,43 @@ export default function EnquiryForm({
     }
   };
 
+  if (submitSuccess) {
+    return (
+      <div
+        role="status"
+        className="flex flex-col items-center justify-center rounded-2xl border border-[#e6e2da] bg-[#faf9f6] px-6 py-10 text-center sm:px-8 sm:py-12"
+      >
+        <span
+          aria-hidden="true"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#eef3ee] text-lg font-bold text-[#14532d]"
+        >
+          &#10003;
+        </span>
+        <h3 className="mt-4 text-lg font-semibold text-[#1a1a18] sm:text-xl">
+          Thank You for Your Enquiry
+        </h3>
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-[#5a5954]">
+          {submitSuccess}
+        </p>
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          onClick={() => setSubmitSuccess(null)}
+          className="mt-6"
+        >
+          Send Another Enquiry
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <form
       onSubmit={(e) => void handleSubmit(e)}
       noValidate
       className="space-y-4"
     >
-      {submitSuccess && (
-        <div
-          role="status"
-          className="rounded-xl border border-[#d6c2b6] bg-[#faf4f0] px-4 py-3 text-sm font-medium text-[#6e3b22]"
-        >
-          {submitSuccess}
-        </div>
-      )}
 
       {submitError && (
         <div
