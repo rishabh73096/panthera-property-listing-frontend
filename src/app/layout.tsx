@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { getSiteUrl, SITE_NAME } from '@/lib/seo';
 import './globals.css';
 
 const geistSans = Geist({
@@ -12,10 +13,44 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  title: 'Panthera Property Listing',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${SITE_NAME} | Curated Residential Real Estate in India`,
+    template: `%s | ${SITE_NAME}`,
+  },
   description:
-    'Production-grade real estate property listing and enquiry management platform.',
+    'Discover verified residential apartments, villas, independent houses, and plots across Noida, Gurugram, Delhi, Greater Noida, Ghaziabad, and Bengaluru.',
+  keywords: [
+    'Panthera Properties',
+    'Indian real estate',
+    'apartments in Noida',
+    'villas in Gurugram',
+    'property listing India',
+    'residential plots',
+  ],
+  applicationName: SITE_NAME,
+  openGraph: {
+    type: 'website',
+    siteName: SITE_NAME,
+    locale: 'en_IN',
+    url: siteUrl,
+    title: `${SITE_NAME} | Curated Residential Real Estate in India`,
+    description:
+      'Explore verified apartments, villas, independent houses, and residential plots across India.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${SITE_NAME} | Curated Residential Real Estate in India`,
+    description:
+      'Explore verified apartments, villas, independent houses, and residential plots across India.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
