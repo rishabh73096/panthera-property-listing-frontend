@@ -124,7 +124,7 @@ export default function PropertyFilters({
         type="text"
         value={localityInput}
         onChange={(e) => handleLocalityChange(e.target.value)}
-        placeholder="e.g. Sector 150, Whitefield"
+        placeholder="e.g. Civil Lines, Sector 150"
       />
 
       <div>

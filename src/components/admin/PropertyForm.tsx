@@ -267,7 +267,7 @@ export default function PropertyForm({
           required
           value={values.locality}
           onChange={(e) => updateField('locality', e.target.value)}
-          placeholder="e.g. Sector 150"
+          placeholder="e.g. Civil Lines"
           error={fieldErrors.locality}
         />
 

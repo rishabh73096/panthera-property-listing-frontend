@@ -27,7 +27,7 @@ export default function ContactAdvisorySection({
                 <span className="font-semibold text-[#1a1a18]">
                   Advisory Office:
                 </span>{' '}
-                Sector 150, Noida, Uttar Pradesh 201310
+                Civil Lines, Nagpur, Maharashtra 440001
               </p>
               <p className="break-all sm:break-normal">
                 <span className="font-semibold text-[#1a1a18]">Email:</span>{' '}

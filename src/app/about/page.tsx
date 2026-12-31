@@ -43,24 +43,24 @@ const VERIFICATION_PILLARS = [
 
 const CORRIDORS = [
   {
-    region: 'Noida & Greater Noida',
-    focus: 'Sector 150, Sector 76, Jaypee Greens & Yamuna Expressway',
+    region: 'Nagpur, Maharashtra',
+    focus: 'Civil Lines, Dharampeth, Wardha Road & MIHAN',
     summary:
-      'Low-density green sectors, expressway-linked golf residences, and appreciation-driven residential plots.',
-    href: '/properties?city=Noida',
+      'Low-density heritage avenues, central Nagpur residences, and high-growth plotted developments along Wardha Road.',
+    href: '/properties?city=Nagpur',
   },
   {
-    region: 'Gurugram & New Delhi',
-    focus: 'Golf Course Extension Road, Sohna Road, Vasant Kunj & Mayur Vihar',
+    region: 'Noida & Gurugram',
+    focus: 'Sector 150, Golf Course Extension Road & Sohna Road',
     summary:
-      'Gated luxury villas, established South Delhi independent houses, and high-connectivity family apartments.',
+      'High-rise luxury towers, expressway-linked golf residences, and gated villas across NCR.',
     href: '/properties?city=Gurugram',
   },
   {
-    region: 'Bengaluru & Ghaziabad',
-    focus: 'Indiranagar, Whitefield, Sarjapur Road, Indirapuram & Raj Nagar',
+    region: 'Bengaluru & Delhi',
+    focus: 'Indiranagar, Whitefield, Vasant Kunj & Mayur Vihar',
     summary:
-      'Smart urban homes near tech corridors and quiet courtyard villas designed for multi-generational living.',
+      'Smart urban homes near tech corridors and quiet independent houses designed for multi-generational living.',
     href: '/properties?city=Bengaluru',
   },
 ];

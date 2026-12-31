@@ -59,16 +59,16 @@ export default function HomeShowcase() {
   return (
     <>
       {/* Full-Bleed Architectural Hero Section */}
-      <section className="relative min-h-[500px] w-full overflow-hidden bg-[#2b2a27] text-white sm:min-h-[640px] lg:min-h-[720px]">
+      <section className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#2b2a27] text-white">
         <Image
-          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85"
-          alt="Modern architectural residence"
+          src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1800&q=85"
+          alt="Modern luxury residential towers in Gurugram and Noida"
           fill
           priority
           sizes="100vw"
           className="object-cover object-center opacity-85"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/75" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/80" />
 
         <Header overlay />
 
@@ -83,7 +83,7 @@ export default function HomeShowcase() {
         </div>
 
         {/* Hero Foreground Content */}
-        <div className="relative z-20 mx-auto flex min-h-[430px] max-w-7xl flex-col justify-end px-4 pt-20 pb-8 sm:min-h-[540px] sm:px-6 sm:pt-32 sm:pb-10 lg:min-h-[620px] lg:px-8 lg:pb-14">
+        <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-20 pb-8 sm:px-6 sm:pt-32 sm:pb-12 lg:px-8 lg:pb-16">
           <div className="animate-fade-up flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-8">
             <div className="min-w-0 max-w-xl">
               <p className="mb-2 text-[11px] font-semibold tracking-[0.2em] text-[#e8b498] uppercase sm:hidden">
