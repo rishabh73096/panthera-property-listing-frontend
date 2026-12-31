@@ -16,6 +16,8 @@ interface PropertyFiltersProps {
   onUpdate: (patch: Partial<PropertyFiltersType>) => void;
   onClearAll: () => void;
   activeCount: number;
+  mobileOpen?: boolean;
+  hideMobileTrigger?: boolean;
 }
 
 const CITY_OPTIONS = [
@@ -57,8 +59,12 @@ export default function PropertyFilters({
   onUpdate,
   onClearAll,
   activeCount,
+  mobileOpen: controlledMobileOpen,
+  hideMobileTrigger = false,
 }: PropertyFiltersProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [internalMobileOpen, setInternalMobileOpen] = useState(false);
+  const mobileOpen =
+    controlledMobileOpen !== undefined ? controlledMobileOpen : internalMobileOpen;
   const [localityInput, setLocalityInput] = useState(filters.locality ?? '');
   const [minPriceInput, setMinPriceInput] = useState(
     filters.minPrice !== undefined ? String(filters.minPrice) : ''
@@ -237,22 +243,26 @@ export default function PropertyFilters({
   return (
     <aside aria-label="Property filters">
       <div className="lg:hidden">
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          className="flex w-full cursor-pointer items-center justify-between rounded-2xl border border-[#e6e2da] bg-white px-4 py-3 text-sm font-semibold text-[#1a1a18]"
-        >
-          <span>
-            Filters {activeCount > 0 ? `(${activeCount} active)` : ''}
-          </span>
-          <span className="text-xs font-medium text-[#b56b45]">
-            {mobileOpen ? 'Hide' : 'Show'}
-          </span>
-        </button>
+        {!hideMobileTrigger && (
+          <button
+            type="button"
+            onClick={() => setInternalMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            className="flex w-full cursor-pointer items-center justify-between rounded-2xl border border-[#e6e2da] bg-white px-4 py-3 text-sm font-semibold text-[#1a1a18]"
+          >
+            <span>
+              Filters {activeCount > 0 ? `(${activeCount} active)` : ''}
+            </span>
+            <span className="text-xs font-medium text-[#b56b45]">
+              {mobileOpen ? 'Hide' : 'Show'}
+            </span>
+          </button>
+        )}
 
         {mobileOpen && (
-          <div className="mt-3 rounded-2xl border border-[#e6e2da] bg-white p-5">
+          <div
+            className={`${hideMobileTrigger ? '' : 'mt-3 '}rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-5`}
+          >
             {filterBody}
           </div>
         )}

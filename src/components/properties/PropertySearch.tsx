@@ -12,7 +12,7 @@ interface PropertySearchProps {
 export default function PropertySearch({
   initialValue = '',
   onChange,
-  placeholder = 'Search by property title, city, or locality...',
+  placeholder = 'Search city, locality, or title...',
   debounceMs = 400,
 }: PropertySearchProps) {
   const [inputValue, setInputValue] = useState(initialValue);

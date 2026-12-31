@@ -45,12 +45,12 @@ export default function PropertiesListingPage({
     <div className="flex min-h-screen flex-col bg-[#faf9f6] text-[#1a1a18]">
       <Header />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <div className="mb-8 max-w-2xl">
-          <h1 className="text-3xl font-light tracking-tight text-[#1a1a18] sm:text-4xl">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-12 lg:px-8">
+        <div className="mb-5 max-w-2xl sm:mb-8">
+          <h1 className="text-2xl font-light tracking-tight text-[#1a1a18] sm:text-4xl">
             Browse Verified Properties
           </h1>
-          <p className="mt-2.5 text-sm leading-relaxed text-[#5a5954] sm:text-base">
+          <p className="mt-1.5 text-xs leading-relaxed text-[#5a5954] sm:mt-2.5 sm:text-base">
             Filter active residential listings across Nagpur, Maharashtra, and
             India&apos;s prime growth corridors.
           </p>
