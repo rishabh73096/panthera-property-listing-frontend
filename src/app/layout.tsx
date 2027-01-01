@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Geist, Geist_Mono } from 'next/font/google';
 import VisitorTracker from '@/components/common/VisitorTracker';
+import FloatingWhatsApp from '@/components/common/FloatingWhatsApp';
 import { getSiteUrl, SITE_NAME } from '@/lib/seo';
 import './globals.css';
 
@@ -82,6 +83,7 @@ export default function RootLayout({
       <body className="min-h-full bg-[#faf9f6] text-[#1a1a18] font-sans">
         <VisitorTracker />
         {children}
+        <FloatingWhatsApp />
       </body>
     </html>
   );

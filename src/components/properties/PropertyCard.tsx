@@ -103,16 +103,24 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           <span>{property.status}</span>
         </div>
 
-        <div className="mt-3 flex items-center justify-between gap-3 pt-1">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#efece5] pt-3">
           <p className="text-base font-semibold tracking-tight text-[#141412]">
             {formatINR(property.price)}
           </p>
-          <Link
-            href={`/properties/${property._id}`}
-            className="text-xs font-semibold text-[#14532d] transition hover:text-[#b56b45]"
-          >
-            View Details &rarr;
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href={`/properties/${property._id}`}
+              className="rounded-md border border-[#dedad0] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#1a1a18] transition hover:border-[#9f5430] hover:text-[#9f5430]"
+            >
+              Explore
+            </Link>
+            <Link
+              href={`/properties/${property._id}`}
+              className="rounded-md bg-[#9f5430] px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#8a4726]"
+            >
+              Enquire
+            </Link>
+          </div>
         </div>
       </div>
     </article>

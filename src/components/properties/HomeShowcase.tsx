@@ -135,28 +135,54 @@ export default function HomeShowcase() {
               <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
                 <SplitActionLink
                   href="/properties"
-                  label="Discover Properties"
+                  label="Buy Properties"
                 />
+                <a
+                  href="#featured"
+                  className="inline-flex h-10 items-center rounded-md border border-white/40 bg-white/10 px-4 text-xs font-semibold text-white backdrop-blur-xs transition hover:bg-white/20"
+                >
+                  Explore Featured
+                </a>
+                <a
+                  href="#contact-form"
+                  className="inline-flex h-10 items-center rounded-md border border-white/40 bg-transparent px-4 text-xs font-semibold text-white transition hover:bg-white/15"
+                >
+                  Enquire
+                </a>
               </div>
 
               <form
                 onSubmit={handleHeroSubmit}
-                className="mt-4 flex max-w-lg flex-row items-center gap-1.5 rounded-lg border border-white/25 bg-black/45 p-1.5 backdrop-blur-md sm:mt-6 sm:gap-2"
+                className="mt-4 flex max-w-xl flex-row items-center gap-2 rounded-xl bg-white p-1.5 text-[#1a1a18] shadow-xl sm:mt-6"
               >
                 <label htmlFor="hero-property-search" className="sr-only">
                   Search by title, city, or locality
                 </label>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  className="ml-2.5 h-4 w-4 shrink-0 text-[#6e6d68]"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
+                  />
+                </svg>
                 <input
                   id="hero-property-search"
                   type="text"
                   value={heroInput}
                   onChange={(e) => setHeroInput(e.target.value)}
-                  placeholder="City, locality, or villa..."
-                  className="min-w-0 flex-1 bg-transparent px-2.5 py-2 text-sm text-white placeholder-white/70 focus:outline-none sm:px-3"
+                  placeholder="Search Nagpur, Civil Lines, 3 BHK, Villa..."
+                  className="min-w-0 flex-1 bg-transparent px-2 py-2 text-sm text-[#1a1a18] placeholder-[#6e6d68] focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="shrink-0 rounded-md bg-[#9f5430] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#8a4726]"
+                  className="shrink-0 cursor-pointer rounded-lg bg-[#9f5430] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#8a4726]"
                 >
                   Search
                 </button>
@@ -190,7 +216,29 @@ export default function HomeShowcase() {
         </div>
       </section>
 
-      {/* Section 2: Editorial About Story (max-w-7xl) */}
+      {/* Section 2: Featured Residences immediately below Hero (max-w-7xl) */}
+      <section
+        id="featured"
+        className="border-b border-[#ebe9e3] bg-[#faf9f6] py-16 sm:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-4">
+          <MotionReveal direction="up">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-md">
+                <SectionHeading title="Featured Residences" />
+              </div>
+
+              <SplitActionLink href="/properties" label="Explore All" />
+            </div>
+          </MotionReveal>
+
+          <MotionReveal direction="up" delayMs={100}>
+            <FeaturedProperties />
+          </MotionReveal>
+        </div>
+      </section>
+
+      {/* Section 3: Editorial About Story (max-w-7xl) */}
       <section id="about" className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid items-stretch gap-8 lg:grid-cols-[320px_1fr_240px] lg:gap-10">
@@ -262,28 +310,6 @@ export default function HomeShowcase() {
               </div>
             </MotionReveal>
           </div>
-        </div>
-      </section>
-
-      {/* Section 3: Featured Residences (max-w-7xl) */}
-      <section
-        id="featured"
-        className="border-t border-[#ebe9e3] bg-[#faf9f6] py-16 sm:py-20"
-      >
-        <div className="mx-auto max-w-7xl px-4">
-          <MotionReveal direction="up">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-              <div className="max-w-md">
-                <SectionHeading title="Featured Residences" />
-              </div>
-
-              <SplitActionLink href="/properties" label="View All" />
-            </div>
-          </MotionReveal>
-
-          <MotionReveal direction="up" delayMs={100}>
-            <FeaturedProperties />
-          </MotionReveal>
         </div>
       </section>
 
