@@ -15,7 +15,8 @@ const NAV_ITEMS = [
   { label: 'Dashboard', href: '/admin', exact: true },
   { label: 'Properties', href: '/admin/properties', exact: true },
   { label: 'Add Property', href: '/admin/properties/new', exact: true },
-  { label: 'Enquiries', href: '/admin/enquiries', exact: true },
+  { label: 'Property Leads', href: '/admin/enquiries', exact: true },
+  { label: 'Contact Messages', href: '/admin/contacts', exact: true },
   { label: 'Subscribers', href: '/admin/subscribers', exact: true },
   { label: 'Settings', href: '/admin/profile', exact: true },
 ];

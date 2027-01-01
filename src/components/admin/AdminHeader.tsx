@@ -36,8 +36,14 @@ function getPageMeta(pathname: string): { title: string; subtitle: string } {
   }
   if (pathname === '/admin/enquiries') {
     return {
-      title: 'Enquiry Management',
-      subtitle: 'Track, reply, update, and resolve buyer enquiries',
+      title: 'Property Leads',
+      subtitle: 'Track, reply, update, and resolve property-specific enquiries',
+    };
+  }
+  if (pathname === '/admin/contacts') {
+    return {
+      title: 'Contact Messages',
+      subtitle: 'Manage general website contact submissions separately from leads',
     };
   }
   if (pathname === '/admin/subscribers') {

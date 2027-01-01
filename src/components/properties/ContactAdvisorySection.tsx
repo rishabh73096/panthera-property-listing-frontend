@@ -1,6 +1,6 @@
+import ContactForm from '@/components/common/ContactForm';
 import MotionReveal from '@/components/common/MotionReveal';
 import SectionHeading from '@/components/common/SectionHeading';
-import EnquiryForm from '@/components/properties/EnquiryForm';
 
 interface ContactAdvisorySectionProps {
   id?: string;
@@ -18,8 +18,8 @@ export default function ContactAdvisorySection({
         <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-10">
           <MotionReveal direction="left" className="min-w-0">
             <SectionHeading
-              title="Schedule a Private Viewing or Enquiry"
-              description="Have a question about one of our featured residences or want to arrange a guided site visit? Select a property and send your details to our advisory team."
+              title="Get in Touch with Panthera Advisory"
+              description="Have a general question, partnership request, or want to schedule a private consultation? Send us a message and our Nagpur advisory desk will respond."
             />
 
             <div className="mt-6 space-y-2.5 rounded-2xl border border-[#e6e2da] bg-white p-4 text-xs text-[#4a4945] sm:mt-8 sm:space-y-3 sm:p-6">
@@ -40,8 +40,12 @@ export default function ContactAdvisorySection({
             </div>
           </MotionReveal>
 
-          <MotionReveal direction="up" delayMs={90} className="min-w-0 rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-8">
-            <EnquiryForm />
+          <MotionReveal
+            direction="up"
+            delayMs={90}
+            className="min-w-0 rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-8"
+          >
+            <ContactForm />
           </MotionReveal>
         </div>
       </div>

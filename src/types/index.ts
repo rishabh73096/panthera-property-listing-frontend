@@ -51,6 +51,15 @@ export type {
   MockEmailResponse,
 } from './subscriber';
 
+export type {
+  ContactStatus,
+  ContactMessage,
+  CreateContactPayload,
+  ContactFilters,
+  ContactListResponse,
+  ContactSingleResponse,
+} from './contact';
+
 export interface ApiHealthResponse {
   success: boolean;
   status: 'ok' | 'degraded';
