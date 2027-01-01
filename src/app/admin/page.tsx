@@ -97,11 +97,23 @@ export default function AdminDashboardPage() {
     );
   }
 
-  const { counts, recentProperties, recentEnquiries } = summary;
+  const { counts, recentProperties, recentEnquiries, analytics } = summary;
 
   return (
     <div className="space-y-8">
-      <section aria-label="Dashboard statistics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <section aria-label="Dashboard statistics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard
+          label="Unique Site Visitors"
+          value={analytics?.uniqueWebsiteVisitors ?? 0}
+          helper={`${analytics?.totalWebsiteViews ?? 0} total page views`}
+          accent="blue"
+        />
+        <StatCard
+          label="Property Visitors"
+          value={analytics?.uniquePropertyVisitors ?? 0}
+          helper={`${analytics?.totalPropertyViews ?? 0} property detail views`}
+          accent="green"
+        />
         <StatCard
           label="Active Properties"
           value={counts.totalActiveProperties}
@@ -140,7 +152,7 @@ export default function AdminDashboardPage() {
         />
       </section>
 
-      <DashboardCharts counts={counts} />
+      <DashboardCharts counts={counts} analytics={analytics} />
 
       <div className="grid gap-6 xl:grid-cols-2">
         {/* Recently Added Properties */}

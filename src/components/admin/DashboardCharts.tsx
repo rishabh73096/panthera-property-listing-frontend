@@ -1,9 +1,11 @@
 'use client';
 
-import type { DashboardCounts } from '@/types';
+import Link from 'next/link';
+import type { DashboardCounts, VisitorAnalyticsSummary } from '@/types';
 
 interface DashboardChartsProps {
   counts: DashboardCounts;
+  analytics?: VisitorAnalyticsSummary;
 }
 
 interface Segment {
@@ -13,7 +15,7 @@ interface Segment {
   bgClass: string;
 }
 
-export default function DashboardCharts({ counts }: DashboardChartsProps) {
+export default function DashboardCharts({ counts, analytics }: DashboardChartsProps) {
   const totalEnquiries = counts.totalEnquiries;
   const enquirySegments: Segment[] = [
     {
@@ -223,6 +225,68 @@ export default function DashboardCharts({ counts }: DashboardChartsProps) {
           })}
         </div>
       </div>
+
+      {analytics && (
+        <div className="rounded-2xl border border-[#e6e2da] bg-white p-6 xl:col-span-2">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 className="text-base font-semibold text-[#1a1a18]">
+                Most Visited Properties (Unique Visitors)
+              </h2>
+              <p className="mt-0.5 text-xs text-[#6e6a63]">
+                Unique visitors vs. total views on top-performing property detail pages
+              </p>
+            </div>
+            <span className="rounded-full border border-[#e6e2da] bg-[#faf9f6] px-3 py-1 text-xs font-medium text-[#1a1a18]">
+              {analytics.uniquePropertyVisitors} Unique Property Visitors
+            </span>
+          </div>
+
+          {analytics.topVisitedProperties.length === 0 ? (
+            <p className="mt-6 rounded-xl border border-dashed border-[#e6e2da] bg-[#faf9f6] px-4 py-6 text-center text-xs text-[#6e6a63]">
+              No property visits recorded yet. Visits will appear here as buyers browse listings.
+            </p>
+          ) : (
+            <div className="mt-5 space-y-4">
+              {analytics.topVisitedProperties.map((item) => {
+                const maxVisitors = Math.max(
+                  1,
+                  ...analytics.topVisitedProperties.map((p) => p.uniqueVisitors)
+                );
+                const barWidth = Math.round((item.uniqueVisitors / maxVisitors) * 100);
+                return (
+                  <div key={item.propertyId}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <Link
+                        href={`/properties/${item.propertyId}`}
+                        className="text-sm font-medium text-[#1a1a18] transition hover:text-[#9f5430] hover:underline"
+                      >
+                        {item.title}{' '}
+                        <span className="text-xs font-normal text-[#6e6a63]">
+                          — {item.locality}, {item.city}
+                        </span>
+                      </Link>
+                      <span className="text-xs font-semibold text-[#1a1a18]">
+                        {item.uniqueVisitors}{' '}
+                        {item.uniqueVisitors === 1 ? 'visitor' : 'visitors'}{' '}
+                        <span className="font-normal text-[#6e6a63]">
+                          ({item.totalViews} {item.totalViews === 1 ? 'view' : 'views'})
+                        </span>
+                      </span>
+                    </div>
+                    <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-[#f0ede6]">
+                      <div
+                        className="h-full rounded-full bg-[#b56b45] transition-all duration-300"
+                        style={{ width: `${barWidth}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
     </section>
   );
 }

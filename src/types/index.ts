@@ -35,6 +35,8 @@ export type {
 
 export type {
   DashboardCounts,
+  TopVisitedProperty,
+  VisitorAnalyticsSummary,
   AdminDashboardSummary,
   AdminDashboardSummaryResponse,
 } from './admin';

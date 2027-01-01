@@ -9,6 +9,25 @@ export interface DashboardCounts {
   closedEnquiries: number;
 }
 
+export interface TopVisitedProperty {
+  propertyId: string;
+  title: string;
+  city: string;
+  locality: string;
+  price: number;
+  uniqueVisitors: number;
+  totalViews: number;
+  lastVisitedAt: string;
+}
+
+export interface VisitorAnalyticsSummary {
+  uniqueWebsiteVisitors: number;
+  totalWebsiteViews: number;
+  uniquePropertyVisitors: number;
+  totalPropertyViews: number;
+  topVisitedProperties: TopVisitedProperty[];
+}
+
 export interface AdminDashboardSummary {
   counts: DashboardCounts;
   recentProperties: Pick<
@@ -28,6 +47,7 @@ export interface AdminDashboardSummary {
     Enquiry,
     '_id' | 'propertyId' | 'name' | 'email' | 'phone' | 'status' | 'createdAt'
   >[];
+  analytics?: VisitorAnalyticsSummary;
 }
 
 export interface AdminDashboardSummaryResponse {

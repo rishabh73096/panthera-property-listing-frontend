@@ -8,6 +8,7 @@ import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import EmiCalculator from '@/components/properties/EmiCalculator';
 import EnquiryForm from '@/components/properties/EnquiryForm';
+import { trackVisit } from '@/services/analyticsService';
 import { getPropertyById } from '@/services/propertyService';
 import type { Property } from '@/types';
 import { formatArea, formatCompactINR, formatINR } from '@/utils/formatters';
@@ -99,6 +100,15 @@ export default function PropertyDetailsClient({
       active = false;
     };
   }, [propertyId, initialProperty]);
+
+  useEffect(() => {
+    if (!property?._id) return;
+    void trackVisit({
+      type: 'property',
+      propertyId: property._id,
+      path: `/properties/${property._id}`,
+    });
+  }, [property?._id]);
 
   const pricePerSqFt =
     property && property.area > 0
