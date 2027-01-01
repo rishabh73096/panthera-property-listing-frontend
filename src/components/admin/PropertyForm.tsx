@@ -38,6 +38,10 @@ interface FormValues {
   amenitiesText: string;
   isFeatured: boolean;
   isActive: boolean;
+  metaTitle: string;
+  metaDescription: string;
+  slug: string;
+  ogImage: string;
 }
 
 type FieldErrors = Partial<Record<keyof FormValues, string>>;
@@ -78,6 +82,10 @@ function buildInitialValues(property?: Property): FormValues {
       amenitiesText: '',
       isFeatured: false,
       isActive: true,
+      metaTitle: '',
+      metaDescription: '',
+      slug: '',
+      ogImage: '',
     };
   }
 
@@ -96,6 +104,10 @@ function buildInitialValues(property?: Property): FormValues {
     amenitiesText: property.amenities.join(', '),
     isFeatured: property.isFeatured,
     isActive: property.isActive,
+    metaTitle: property.metaTitle ?? '',
+    metaDescription: property.metaDescription ?? '',
+    slug: property.slug ?? '',
+    ogImage: property.ogImage ?? '',
   };
 }
 
@@ -190,6 +202,10 @@ export default function PropertyForm({
       image: values.image.trim(),
       amenities,
       isFeatured: values.isFeatured,
+      metaTitle: values.metaTitle.trim(),
+      metaDescription: values.metaDescription.trim(),
+      slug: values.slug.trim().toLowerCase(),
+      ogImage: values.ogImage.trim(),
     };
 
     setSubmitting(true);
@@ -373,6 +389,60 @@ export default function PropertyForm({
             placeholder="Describe layout, location advantages, and key highlights..."
             error={fieldErrors.description}
           />
+        </div>
+      </div>
+
+      <div className="space-y-4 border-t border-[#efece5] pt-5">
+        <div>
+          <h3 className="text-sm font-semibold text-[#1a1a18]">
+            SEO Management (Optional)
+          </h3>
+          <p className="text-xs text-[#6e6d68]">
+            Customize search engine meta title, description, slug, and social
+            share OG image.
+          </p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <FormInput
+            id="prop-meta-title"
+            label="Meta Title"
+            type="text"
+            value={values.metaTitle}
+            onChange={(e) => updateField('metaTitle', e.target.value)}
+            placeholder="Leave blank to use property title"
+          />
+
+          <FormInput
+            id="prop-slug"
+            label="URL Slug"
+            type="text"
+            value={values.slug}
+            onChange={(e) => updateField('slug', e.target.value)}
+            placeholder="e.g. civil-lines-3-bhk-residence"
+          />
+
+          <div className="sm:col-span-2">
+            <FormInput
+              id="prop-og-image"
+              label="OG Image URL"
+              type="text"
+              value={values.ogImage}
+              onChange={(e) => updateField('ogImage', e.target.value)}
+              placeholder="/og-image.jpg or https://..."
+            />
+          </div>
+
+          <div className="sm:col-span-2">
+            <FormTextarea
+              id="prop-meta-description"
+              label="Meta Description"
+              rows={2}
+              value={values.metaDescription}
+              onChange={(e) => updateField('metaDescription', e.target.value)}
+              placeholder="Concise summary for Google search and link previews..."
+            />
+          </div>
         </div>
       </div>
 

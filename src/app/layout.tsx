@@ -47,12 +47,21 @@ export const metadata: Metadata = {
     title: `${SITE_NAME} | Verified Residential Real Estate in Nagpur & India`,
     description:
       'Explore verified apartments, villas, independent houses, and residential plots across India.',
+    images: [
+      {
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — Verified Residential Real Estate`,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${SITE_NAME} | Verified Residential Real Estate in Nagpur & India`,
     description:
       'Explore verified apartments, villas, independent houses, and residential plots across India.',
+    images: ['/og-image.jpg'],
   },
   robots: {
     index: true,

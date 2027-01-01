@@ -33,8 +33,13 @@ export async function generateMetadata({
 
   const siteUrl = getSiteUrl();
   const canonicalPath = `/properties/${property._id}`;
-  const title = `${property.title} — ${property.bhk} BHK in ${property.locality}, ${property.city}`;
-  const description = `${property.bhk} BHK ${property.propertyType} (${property.status}) in ${property.locality}, ${property.city} priced at ${formatINR(property.price)}. ${property.description.slice(0, 120)}`;
+  const defaultTitle = `${property.title} — ${property.bhk} BHK in ${property.locality}, ${property.city}`;
+  const defaultDescription = `${property.bhk} BHK ${property.propertyType} (${property.status}) in ${property.locality}, ${property.city} priced at ${formatINR(property.price)}. ${property.description.slice(0, 120)}`;
+
+  const title = property.metaTitle?.trim() || defaultTitle;
+  const description = property.metaDescription?.trim() || defaultDescription;
+  const ogImageUrl =
+    property.ogImage?.trim() || property.image?.trim() || '/og-image.jpg';
 
   return {
     title,
@@ -47,20 +52,18 @@ export async function generateMetadata({
       description,
       url: `${siteUrl}${canonicalPath}`,
       type: 'article',
-      images: property.image
-        ? [
-            {
-              url: property.image,
-              alt: `${property.title} in ${property.locality}, ${property.city}`,
-            },
-          ]
-        : undefined,
+      images: [
+        {
+          url: ogImageUrl,
+          alt: `${property.title} in ${property.locality}, ${property.city}`,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${title} | ${SITE_NAME}`,
       description,
-      images: property.image ? [property.image] : undefined,
+      images: [ogImageUrl],
     },
   };
 }

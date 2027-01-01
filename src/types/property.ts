@@ -30,6 +30,10 @@ export interface Property {
   amenities: string[];
   isFeatured: boolean;
   isActive: boolean;
+  metaTitle?: string;
+  metaDescription?: string;
+  slug?: string;
+  ogImage?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -64,6 +68,10 @@ export interface CreatePropertyPayload {
   furnishing?: FurnishingType;
   amenities?: string[];
   isFeatured?: boolean;
+  metaTitle?: string;
+  metaDescription?: string;
+  slug?: string;
+  ogImage?: string;
 }
 
 export type UpdatePropertyPayload = Partial<CreatePropertyPayload> & {
