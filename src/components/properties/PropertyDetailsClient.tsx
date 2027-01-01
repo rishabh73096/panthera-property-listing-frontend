@@ -327,6 +327,54 @@ export default function PropertyDetailsClient({
 
                 <EmiCalculator propertyPrice={property.price} />
 
+                {/* Interactive Property Location Map */}
+                <section className="rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-8">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="text-base font-semibold text-[#1a1a18] sm:text-lg">
+                      Location
+                    </h2>
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        `${property.locality}, ${property.city}, India`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5a5954] transition hover:text-[#9f5430]"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        className="h-4 w-4 shrink-0 text-[#b56b45]"
+                        aria-hidden="true"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"
+                        />
+                        <circle cx="12" cy="11" r="2.2" />
+                      </svg>
+                      <span>
+                        {property.locality}, {property.city}, India
+                      </span>
+                    </a>
+                  </div>
+
+                  <div className="mt-4 overflow-hidden rounded-xl border border-[#e6e2da] bg-[#faf9f6]">
+                    <iframe
+                      title={`Map of ${property.locality}, ${property.city}`}
+                      src={`https://maps.google.com/maps?q=${encodeURIComponent(
+                        `${property.locality}, ${property.city}, India`
+                      )}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="h-56 w-full border-0 sm:h-72"
+                    />
+                  </div>
+                </section>
+
                 {/* Static Neighborhood & Connectivity Advisory */}
                 <section className="rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-8">
                   <h2 className="text-base font-semibold text-[#1a1a18] sm:text-lg">
