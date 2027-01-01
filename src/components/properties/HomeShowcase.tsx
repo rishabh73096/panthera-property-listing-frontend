@@ -145,7 +145,7 @@ export default function HomeShowcase() {
                 </a>
                 <a
                   href="#contact-form"
-                  className="inline-flex h-10 items-center rounded-md border border-white/40 bg-transparent px-4 text-xs font-semibold text-white transition hover:bg-white/15"
+                  className="hidden h-10 items-center rounded-md border border-white/40 bg-transparent px-4 text-xs font-semibold text-white transition hover:bg-white/15 sm:inline-flex"
                 >
                   Enquire
                 </a>
