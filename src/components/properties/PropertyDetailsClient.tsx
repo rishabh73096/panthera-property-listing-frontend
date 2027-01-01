@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
 import axios from 'axios';
+import Button from '@/components/common/Button';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import EmiCalculator from '@/components/properties/EmiCalculator';
@@ -55,6 +57,20 @@ export default function PropertyDetailsClient({
   const [loading, setLoading] = useState<boolean>(!initialProperty);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [imageFailed, setImageFailed] = useState(false);
+  const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!enquiryModalOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setEnquiryModalOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [enquiryModalOpen]);
 
   useEffect(() => {
     if (initialProperty || !propertyId) {
@@ -347,28 +363,6 @@ export default function PropertyDetailsClient({
                     </ul>
                   </div>
                 </section>
-
-                {/* Public Enquiry Form */}
-                <section
-                  id="enquiry-form"
-                  className="rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-8"
-                >
-                  <h2 className="text-lg font-semibold text-[#1a1a18] sm:text-xl">
-                    Interested in this Property?
-                  </h2>
-                  <p className="mt-1.5 mb-5 text-xs text-[#5a5954] sm:mb-6 sm:text-sm">
-                    Share your contact details below to connect with our
-                    advisory team regarding{' '}
-                    <span className="font-medium text-[#1a1a18]">
-                      {property.title}
-                    </span>
-                    .
-                  </p>
-                  <EnquiryForm
-                    propertyId={property._id}
-                    propertyTitle={property.title}
-                  />
-                </section>
               </div>
 
               {/* Sticky Right Advisory Sidebar */}
@@ -413,12 +407,13 @@ export default function PropertyDetailsClient({
                       </p>
                     </div>
 
-                    <a
-                      href="#enquiry-form"
-                      className="mt-5 inline-flex w-full items-center justify-center rounded-md bg-[#9f5430] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#8a4726]"
+                    <button
+                      type="button"
+                      onClick={() => setEnquiryModalOpen(true)}
+                      className="mt-5 inline-flex w-full cursor-pointer items-center justify-center rounded-md bg-[#9f5430] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#8a4726]"
                     >
-                      Send Enquiry &darr;
-                    </a>
+                      Send Enquiry
+                    </button>
 
                     <Link
                       href="/properties"
@@ -435,6 +430,60 @@ export default function PropertyDetailsClient({
       </main>
 
       <Footer />
+
+      {enquiryModalOpen &&
+        property &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="property-enquiry-modal-title"
+            onClick={() => setEnquiryModalOpen(false)}
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/55 p-3 backdrop-blur-xs sm:p-4"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[92svh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#e6e2da] bg-white p-4 shadow-2xl sm:p-7"
+            >
+              <div className="flex items-start justify-between gap-3 border-b border-[#e6e2da] pb-4">
+                <div className="min-w-0">
+                  <h2
+                    id="property-enquiry-modal-title"
+                    className="text-lg font-semibold text-[#1a1a18] sm:text-xl"
+                  >
+                    Interested in this Property?
+                  </h2>
+                  <p className="mt-1 text-xs text-[#5a5954] sm:text-sm">
+                    Send your details regarding{' '}
+                    <span className="font-medium text-[#1a1a18]">
+                      {property.title}
+                    </span>
+                    .
+                  </p>
+                </div>
+
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => setEnquiryModalOpen(false)}
+                  className="shrink-0"
+                >
+                  Close
+                </Button>
+              </div>
+
+              <div className="mt-5">
+                <EnquiryForm
+                  propertyId={property._id}
+                  propertyTitle={property.title}
+                />
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

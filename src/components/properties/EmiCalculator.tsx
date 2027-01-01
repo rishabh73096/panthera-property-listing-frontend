@@ -130,17 +130,17 @@ export default function EmiCalculator({ propertyPrice }: EmiCalculatorProps) {
             aria-modal="true"
             aria-labelledby="emi-modal-title"
             onClick={() => setModalOpen(false)}
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/55 p-3 backdrop-blur-xs sm:p-4"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#e6e2da] bg-[#faf9f6] p-5 shadow-2xl sm:p-7"
+              className="max-h-[92svh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#e6e2da] bg-[#faf9f6] p-4 shadow-2xl sm:p-7"
             >
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#e6e2da] pb-4">
-                <div>
+              <div className="flex items-start justify-between gap-3 border-b border-[#e6e2da] pb-4">
+                <div className="min-w-0">
                   <h2
                     id="emi-modal-title"
-                    className="text-lg font-semibold text-[#1a1a18]"
+                    className="text-base font-semibold text-[#1a1a18] sm:text-lg"
                   >
                     Monthly EMI Calculator
                   </h2>
@@ -155,13 +155,14 @@ export default function EmiCalculator({ propertyPrice }: EmiCalculatorProps) {
                   variant="secondary"
                   size="sm"
                   onClick={() => setModalOpen(false)}
+                  className="shrink-0"
                 >
                   Close
                 </Button>
               </div>
 
-              <div className="mt-5 grid gap-6 md:grid-cols-[1.1fr_0.9fr] md:items-start">
-                <div className="space-y-4 rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-5">
+              <div className="mt-4 grid gap-4 sm:mt-5 sm:gap-6 md:grid-cols-[1.1fr_0.9fr] md:items-start">
+                <div className="min-w-0 space-y-4 rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-5">
                   <div>
                     <label
                       htmlFor="emi-manual-price"
@@ -194,7 +195,7 @@ export default function EmiCalculator({ propertyPrice }: EmiCalculatorProps) {
                         {formatCompactINR(calculation.downPayment)}
                       </span>
                     </div>
-                    <div className="mt-1.5 flex items-center gap-3">
+                    <div className="mt-1.5 flex items-center gap-2.5 sm:gap-3">
                       <input
                         id="emi-manual-down"
                         type="number"
@@ -207,7 +208,7 @@ export default function EmiCalculator({ propertyPrice }: EmiCalculatorProps) {
                             Math.min(90, Math.max(0, Number(e.target.value) || 0))
                           )
                         }
-                        className="w-20 rounded-xl border border-[#dedad0] bg-white px-2.5 py-1.5 text-sm text-[#1a1a18] focus:border-[#b56b45] focus:outline-none"
+                        className="w-[70px] shrink-0 rounded-xl border border-[#dedad0] bg-white px-2.5 py-1.5 text-sm text-[#1a1a18] focus:border-[#b56b45] focus:outline-none sm:w-20"
                       />
                       <input
                         type="range"
@@ -219,7 +220,7 @@ export default function EmiCalculator({ propertyPrice }: EmiCalculatorProps) {
                         onChange={(e) =>
                           setDownPaymentPercent(Number(e.target.value))
                         }
-                        className="h-2 flex-1 cursor-pointer appearance-none rounded-lg bg-[#eae6dd] accent-[#b56b45]"
+                        className="h-2 min-w-0 flex-1 cursor-pointer appearance-none rounded-lg bg-[#eae6dd] accent-[#b56b45]"
                       />
                     </div>
                   </div>
@@ -231,7 +232,7 @@ export default function EmiCalculator({ propertyPrice }: EmiCalculatorProps) {
                     >
                       Interest Rate (% p.a.)
                     </label>
-                    <div className="mt-1.5 flex items-center gap-3">
+                    <div className="mt-1.5 flex items-center gap-2.5 sm:gap-3">
                       <input
                         id="emi-manual-rate"
                         type="number"
@@ -244,7 +245,7 @@ export default function EmiCalculator({ propertyPrice }: EmiCalculatorProps) {
                             Math.min(25, Math.max(0, Number(e.target.value) || 0))
                           )
                         }
-                        className="w-20 rounded-xl border border-[#dedad0] bg-white px-2.5 py-1.5 text-sm text-[#1a1a18] focus:border-[#b56b45] focus:outline-none"
+                        className="w-[70px] shrink-0 rounded-xl border border-[#dedad0] bg-white px-2.5 py-1.5 text-sm text-[#1a1a18] focus:border-[#b56b45] focus:outline-none sm:w-20"
                       />
                       <input
                         type="range"
@@ -254,7 +255,7 @@ export default function EmiCalculator({ propertyPrice }: EmiCalculatorProps) {
                         step={0.1}
                         value={Math.min(15, Math.max(6, interestRate))}
                         onChange={(e) => setInterestRate(Number(e.target.value))}
-                        className="h-2 flex-1 cursor-pointer appearance-none rounded-lg bg-[#eae6dd] accent-[#b56b45]"
+                        className="h-2 min-w-0 flex-1 cursor-pointer appearance-none rounded-lg bg-[#eae6dd] accent-[#b56b45]"
                       />
                     </div>
                   </div>
@@ -266,7 +267,7 @@ export default function EmiCalculator({ propertyPrice }: EmiCalculatorProps) {
                     >
                       Loan Tenure (Years)
                     </label>
-                    <div className="mt-1.5 flex items-center gap-3">
+                    <div className="mt-1.5 flex items-center gap-2.5 sm:gap-3">
                       <input
                         id="emi-manual-tenure"
                         type="number"
@@ -279,7 +280,7 @@ export default function EmiCalculator({ propertyPrice }: EmiCalculatorProps) {
                             Math.min(40, Math.max(1, Number(e.target.value) || 1))
                           )
                         }
-                        className="w-20 rounded-xl border border-[#dedad0] bg-white px-2.5 py-1.5 text-sm text-[#1a1a18] focus:border-[#b56b45] focus:outline-none"
+                        className="w-[70px] shrink-0 rounded-xl border border-[#dedad0] bg-white px-2.5 py-1.5 text-sm text-[#1a1a18] focus:border-[#b56b45] focus:outline-none sm:w-20"
                       />
                       <input
                         type="range"
@@ -289,7 +290,7 @@ export default function EmiCalculator({ propertyPrice }: EmiCalculatorProps) {
                         step={1}
                         value={Math.min(30, Math.max(5, tenureYears))}
                         onChange={(e) => setTenureYears(Number(e.target.value))}
-                        className="h-2 flex-1 cursor-pointer appearance-none rounded-lg bg-[#eae6dd] accent-[#b56b45]"
+                        className="h-2 min-w-0 flex-1 cursor-pointer appearance-none rounded-lg bg-[#eae6dd] accent-[#b56b45]"
                       />
                     </div>
                   </div>
@@ -305,11 +306,11 @@ export default function EmiCalculator({ propertyPrice }: EmiCalculatorProps) {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#e6e2da] bg-white p-5">
+                <div className="min-w-0 rounded-2xl border border-[#e6e2da] bg-white p-4 sm:p-5">
                   <p className="text-xs font-medium tracking-wider text-[#6e6d68] uppercase">
                     Estimated Monthly EMI
                   </p>
-                  <p className="mt-1 text-2xl font-semibold tracking-tight text-[#1a1a18] sm:text-3xl">
+                  <p className="mt-1 text-2xl font-semibold tracking-tight break-words text-[#1a1a18] sm:text-3xl">
                     {formatINR(calculation.monthlyEmi)}
                     <span className="text-xs font-normal text-[#6e6d68]">
                       {' '}
