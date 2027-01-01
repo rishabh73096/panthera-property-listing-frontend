@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import StatusBadge from '@/components/admin/StatusBadge';
 import { useAdminToast } from '@/components/admin/AdminToast';
@@ -137,14 +138,21 @@ export default function EnquiryDetailsModal({
               Property
             </p>
             {propertyInfo ? (
-              <>
-                <p className="mt-2 text-sm font-semibold text-[#1a1a18]">
+              <Link
+                href={`/properties/${propertyInfo._id}`}
+                onClick={onClose}
+                className="group mt-2 block rounded-lg transition"
+              >
+                <p className="text-sm font-semibold text-[#1a1a18] transition group-hover:text-[#9f5430] group-hover:underline">
                   {propertyInfo.title}
                 </p>
                 <p className="mt-1 text-[#6e6d68]">
                   {propertyInfo.locality}, {propertyInfo.city}
                 </p>
-              </>
+                <span className="mt-2 inline-flex items-center text-[11px] font-semibold text-[#9f5430]">
+                  View Property &rarr;
+                </span>
+              </Link>
             ) : (
               <p className="mt-2 text-[#6e6d68]">Property reference</p>
             )}

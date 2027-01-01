@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import axios from 'axios';
 import AdminEmptyState from '@/components/admin/AdminEmptyState';
 import AdminLoading from '@/components/admin/AdminLoading';
@@ -271,14 +272,17 @@ export default function AdminEnquiriesPage() {
 
                   <td className="px-4 py-3.5 text-xs">
                     {propertyInfo ? (
-                      <>
-                        <p className="max-w-[200px] truncate font-semibold text-[#1a1a18]">
+                      <Link
+                        href={`/properties/${propertyInfo._id}`}
+                        className="group block"
+                      >
+                        <p className="max-w-[200px] truncate font-semibold text-[#1a1a18] transition group-hover:text-[#9f5430] group-hover:underline">
                           {propertyInfo.title}
                         </p>
                         <p className="text-[#6e6d68]">
                           {propertyInfo.locality}, {propertyInfo.city}
                         </p>
-                      </>
+                      </Link>
                     ) : (
                       <span className="text-[#6e6d68]">Property</span>
                     )}
