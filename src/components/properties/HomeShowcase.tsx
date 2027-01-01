@@ -10,6 +10,7 @@ import SplitActionLink from '@/components/common/SplitActionLink';
 import Header from '@/components/layout/Header';
 import ContactAdvisorySection from './ContactAdvisorySection';
 import FeaturedProperties from './FeaturedProperties';
+import JourneyNewsletterBanner from './JourneyNewsletterBanner';
 import TestimonialCard from './TestimonialCard';
 
 const TESTIMONIALS = [
@@ -331,6 +332,9 @@ export default function HomeShowcase() {
 
       {/* Section 6: Reusable Contact / Enquiry Section (max-w-7xl) */}
       <ContactAdvisorySection />
+
+      {/* Section 7: Property Journey CTA & Newsletter Signup (max-w-7xl) */}
+      <JourneyNewsletterBanner />
     </>
   );
 }

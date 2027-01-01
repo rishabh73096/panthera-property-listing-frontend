@@ -41,6 +41,16 @@ export type {
   AdminDashboardSummaryResponse,
 } from './admin';
 
+export type {
+  SubscriberStatus,
+  Subscriber,
+  SubscriberFilters,
+  SubscriberListResponse,
+  SubscribeResponse,
+  MockEmailPayload,
+  MockEmailResponse,
+} from './subscriber';
+
 export interface ApiHealthResponse {
   success: boolean;
   status: 'ok' | 'degraded';

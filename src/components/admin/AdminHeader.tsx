@@ -40,6 +40,12 @@ function getPageMeta(pathname: string): { title: string; subtitle: string } {
       subtitle: 'Track, reply, update, and resolve buyer enquiries',
     };
   }
+  if (pathname === '/admin/subscribers') {
+    return {
+      title: 'Newsletter Subscribers',
+      subtitle: 'Manage subscribers and send mock email updates',
+    };
+  }
   if (pathname === '/admin/profile') {
     return {
       title: 'Settings & Profile',

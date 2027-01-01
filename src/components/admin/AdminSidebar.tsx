@@ -16,6 +16,7 @@ const NAV_ITEMS = [
   { label: 'Properties', href: '/admin/properties', exact: true },
   { label: 'Add Property', href: '/admin/properties/new', exact: true },
   { label: 'Enquiries', href: '/admin/enquiries', exact: true },
+  { label: 'Subscribers', href: '/admin/subscribers', exact: true },
   { label: 'Settings', href: '/admin/profile', exact: true },
 ];
 
