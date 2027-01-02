@@ -117,7 +117,7 @@ export default function HomeShowcase() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-20 z-10 mx-auto hidden max-w-[1440px] justify-center overflow-hidden px-4 select-none sm:flex sm:px-6 lg:px-9"
         >
-          <span className="w-full text-center text-[13vw] leading-none font-light tracking-[0.04em] text-white/20 uppercase xl:text-[184px]">
+          <span className="w-full text-center text-[13vw] leading-none font-light tracking-[0.04em] text-white/20 uppercase 2xl:text-[204px]">
             RESIDENCES
           </span>
         </div>
