@@ -73,7 +73,7 @@ export default function AboutPage() {
       <main className="flex-1">
         {/* Editorial Hero */}
         <section className="bg-white py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
             <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
               <div>
                 <h1 className="text-3xl font-light tracking-tight text-[#1a1a18] sm:text-5xl sm:leading-[1.12]">
@@ -124,7 +124,7 @@ export default function AboutPage() {
 
 
         <section className="border-y border-[#e6e2da] bg-[#faf9f6] py-10 sm:py-12">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 lg:grid-cols-4">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-6 px-4 sm:px-6 lg:grid-cols-4 lg:px-9">
             <div>
               <p className="text-2xl font-light text-[#1a1a18] sm:text-3xl">
                 100%
@@ -162,7 +162,7 @@ export default function AboutPage() {
 
         {/* 3-Step Verification Ledger (Editorial Split) */}
         <section className="bg-white py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
             <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
               <div className="lg:sticky lg:top-24">
                 <h2 className="text-2xl font-light tracking-tight text-[#1a1a18] sm:text-3xl">
@@ -210,7 +210,7 @@ export default function AboutPage() {
 
         {/* Prime Growth Corridors (Editorial Directory Rows) */}
         <section className="border-t border-[#e6e2da] bg-[#faf9f6] py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-xl">
                 <h2 className="text-2xl font-light tracking-tight text-[#1a1a18] sm:text-3xl">

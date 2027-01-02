@@ -52,7 +52,7 @@ export default function FaqSection() {
       id="faq"
       className="border-t border-[#ebe9e3] bg-white py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
         <div className="grid gap-10 lg:grid-cols-[0.88fr_1.32fr] lg:items-start lg:gap-14">
           <MotionReveal direction="left" className="min-w-0">
             <SectionHeading

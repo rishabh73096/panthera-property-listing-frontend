@@ -45,7 +45,7 @@ export default function JourneyNewsletterBanner() {
 
   return (
     <section className="border-t border-[#ebe9e3] bg-white pt-12 pb-12 sm:pt-16 sm:pb-16">
-      <div className="mx-auto max-w-7xl px-4 space-y-10 sm:space-y-12">
+      <div className="mx-auto max-w-[1440px] space-y-10 px-4 sm:space-y-12 sm:px-6 lg:px-9">
         <MotionReveal>
           <div className="relative overflow-hidden rounded-2xl bg-[#23211e] text-white">
             <Image

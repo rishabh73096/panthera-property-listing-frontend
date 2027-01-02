@@ -7,7 +7,7 @@ export default function Footer() {
       id="contact"
       className="border-t border-[#e6e2da] bg-[#1d1c19] text-[#d6d2c9]"
     >
-      <div className="mx-auto max-w-7xl px-4 py-14">
+      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-9">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-2.5">
@@ -90,7 +90,7 @@ export default function Footer() {
 
       <div
         aria-hidden="true"
-        className="mx-auto max-w-7xl overflow-hidden px-4 pt-2 pb-4 select-none"
+        className="mx-auto max-w-[1440px] overflow-hidden px-4 pt-2 pb-4 select-none sm:px-6 lg:px-9"
       >
         <p className="font-display w-full text-center text-[15.5vw] leading-[0.82] font-normal tracking-[0.04em] text-white/10 uppercase sm:text-[16vw] xl:text-[232px]">
           PANTHERA

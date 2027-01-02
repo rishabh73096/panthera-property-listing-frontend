@@ -27,7 +27,7 @@ export default function PrivacyPolicyPage() {
     <div className="flex min-h-screen flex-col bg-[#faf9f6] text-[#1a1a18]">
       <Header />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:py-16">
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-8 sm:px-6 sm:py-16 lg:px-9">
         <div className="w-full">
           <h1 className="text-2xl font-light tracking-tight text-[#1a1a18] sm:text-3xl lg:text-4xl">
             Privacy Policy

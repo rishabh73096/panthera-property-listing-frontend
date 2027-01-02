@@ -115,7 +115,7 @@ export default function HomeShowcase() {
         {/* Subtle Oversized Background Wordmark */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-20 z-10 mx-auto hidden max-w-7xl justify-center overflow-hidden px-0 select-none sm:flex"
+          className="pointer-events-none absolute inset-x-0 top-20 z-10 mx-auto hidden max-w-[1440px] justify-center overflow-hidden px-4 select-none sm:flex sm:px-6 lg:px-9"
         >
           <span className="w-full text-center text-[13vw] leading-none font-light tracking-[0.04em] text-white/20 uppercase xl:text-[184px]">
             RESIDENCES
@@ -123,7 +123,7 @@ export default function HomeShowcase() {
         </div>
 
         {/* Hero Foreground Content */}
-        <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-20 pb-8 sm:pt-32 sm:pb-12 lg:pb-16">
+        <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-4 pt-20 pb-8 sm:px-6 sm:pt-32 sm:pb-12 lg:px-9 lg:pb-16">
           <div className="animate-fade-up flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-8">
             <div className="min-w-0 max-w-xl">
               <h1 className="font-display text-4xl leading-[1.02] font-normal tracking-tight text-white sm:text-6xl lg:text-7xl">
@@ -221,7 +221,7 @@ export default function HomeShowcase() {
         id="featured"
         className="border-b border-[#ebe9e3] bg-[#faf9f6] py-16 sm:py-20"
       >
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
           <MotionReveal direction="up">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-md">
@@ -240,7 +240,7 @@ export default function HomeShowcase() {
 
       {/* Section 3: Editorial About Story (max-w-7xl) */}
       <section id="about" className="bg-white py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
           <div className="grid items-stretch gap-8 lg:grid-cols-[320px_1fr_240px] lg:gap-10">
             <MotionReveal direction="left" className="h-full">
               <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#eaeae6] lg:aspect-auto lg:h-full">
@@ -315,7 +315,7 @@ export default function HomeShowcase() {
 
       {/* Section 4: Words From Those Who Stayed (max-w-7xl) */}
       <section className="border-t border-[#ebe9e3] bg-[#f4f1ea]/55 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
           <MotionReveal direction="up">
             <div className="max-w-sm">
               <SectionHeading title="Words From Those Who Stayed" />
